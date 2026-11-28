@@ -4,7 +4,10 @@ import { swap } from './brand.js';
 // The product film. Until the real screen recording exists it is played in code: the app at 1280 x 720,
 // five chapters, a pointer that moves and clicks. Put a file at public/v6/media/dazbee-film.mp4 and the
 // player uses that instead (with its own poster at dazbee-film.jpg if there is one).
-const D = 5.6; // seconds per chapter
+// seconds per chapter: long enough to read what happens before the next one starts
+const DUR = [8, 8, 11, 13, 10];
+const START = DUR.map((_, i) => DUR.slice(0, i).reduce((a, b) => a + b, 0));
+const TOTAL = DUR.reduce((a, b) => a + b, 0);
 const DW = 1280, DH = 720;
 
 export function film(section) {
@@ -41,17 +44,22 @@ export function film(section) {
   const PATH = [
     [[0, [1100, 640]], [0.62, '.f-go'], [0.8, '.f-go', true], [1, '.f-go']],
     [[0, [700, 520]], [0.45, '.fcard:nth-child(3)'], [0.75, '.fcard:nth-child(4) .ftag'], [1, '.fcard:nth-child(4) .ftag']],
-    [[0, [640, 600]], [0.35, '.fsz-edit'], [0.45, '.fsz-edit', true], [1, [820, 640]]],
-    [[0, [1000, 650]], [0.5, '.f-approve'], [0.6, '.f-approve', true], [1, [1060, 600]]],
-    [[0, [900, 640]], [0.55, '.f-send'], [0.65, '.f-send', true], [1, [1120, 660]]],
+    [[0, [640, 600]], [0.13, '.fz-main .hl'], [0.17, '.fz-main .hl', true], [0.42, '.fz-main .hl'], [0.55, '.fsz-tools .sw-sun'], [0.6, '.fsz-tools .sw-sun', true], [1, [900, 640]]],
+    [[0, [1000, 650]], [0.68, '.f-approve'], [0.76, '.f-approve', true], [1, [1060, 600]]],
+    [[0, [900, 640]], [0.34, '.f-send'], [0.4, '.f-send', true], [1, [1120, 660]]],
   ];
   // things that happen at a moment in a chapter
   const EVENTS = [
     [[0.25, (l) => l.classList.add('e-kit')], [0.82, (l) => l.classList.add('e-go')]],
     [[0.05, (l) => l.classList.add('e-cards')], [0.55, (l) => l.classList.add('e-flag')]],
-    [[0.08, (l) => l.classList.add('e-fan')], [0.46, (l) => l.classList.add('e-edit')]],
-    [[0.1, (l) => l.classList.add('e-msg')], [0.62, (l, at) => { l.classList.add('e-ok'); pop('.f-approve'); }]],
-    [[0.05, (l) => l.classList.add('e-rows')], [0.66, (l) => l.classList.add('e-sent')]],
+    // change one size (the words, then the colour) and the rest follow
+    [[0.06, (l) => l.classList.add('e-fan')], [0.17, (l) => l.classList.add('e-edit')], [0.37, (l) => l.classList.add('e-sync')],
+      [0.6, (l) => l.classList.add('e-color')]],
+    // a back and forth on the ad, then the client approves
+    [[0.03, (l) => l.classList.add('e-t1')], [0.09, (l) => l.classList.add('e-m1')], [0.19, (l) => l.classList.add('e-t2')],
+      [0.25, (l) => l.classList.add('e-m2')], [0.36, (l) => l.classList.add('e-t3')], [0.42, (l) => l.classList.add('e-m3')],
+      [0.52, (l) => l.classList.add('e-t4')], [0.58, (l) => l.classList.add('e-m4')], [0.76, (l) => { l.classList.add('e-ok'); pop('.f-approve'); }]],
+    [[0.04, (l) => l.classList.add('e-rows')], [0.4, (l) => l.classList.add('e-sent')]],
   ];
   const pop = (sel) => { const el = $(sel, app); if (!el) return; const r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 22); };
   const fired = new Set();
@@ -81,9 +89,9 @@ export function film(section) {
   };
 
   const render = () => {
-    const i = Math.min(N - 1, Math.floor(t / D));
+    let i = 0; while (i < N - 1 && t >= START[i + 1]) i++;
     if (i !== ch) enter(i);
-    const lt = clamp((t - i * D) / D);
+    const lt = clamp((t - START[i]) / DUR[i]);
     const layer = layers[i];
     // typing
     typed.forEach((x) => {
@@ -104,19 +112,19 @@ export function film(section) {
     // bar + clock
     chaps.forEach((c, j) => c.style.setProperty('--p', j < i ? 1 : j === i ? lt.toFixed(3) : 0));
     const s = Math.floor(t);
-    time.textContent = `0:${String(s).padStart(2, '0')} / 0:${String(Math.round(N * D)).padStart(2, '0')}`;
+    time.textContent = `0:${String(s).padStart(2, '0')} / 0:${String(Math.round(TOTAL)).padStart(2, '0')}`;
   };
 
   const loop = (now) => {
     if (!playing) return;
     t += clamp((now - last) / 1000, 0, 0.1); last = now;
-    if (t >= N * D) { t = 0; ch = -1; }
+    if (t >= TOTAL) { t = 0; ch = -1; }
     render();
     raf = requestAnimationFrame(loop);
   };
   const play = () => {
     if (playing) return;
-    playing = true; section.classList.add('playing'); section.classList.remove('paused');
+    playing = true; section.classList.add('playing', 'started'); section.classList.remove('paused');
     toggle.setAttribute('aria-label', 'Pause'); last = performance.now();
     raf = requestAnimationFrame(loop);
   };
@@ -127,8 +135,10 @@ export function film(section) {
   };
   let user = false;
   toggle.addEventListener('click', () => { user = true; playing ? pause() : play(); });
-  big.addEventListener('click', () => { user = true; play(); });
-  chaps.forEach((c, j) => $('button', c).addEventListener('click', () => { user = true; t = j * D + 0.001; ch = -1; render(); play(); }));
+  big.addEventListener('click', (e) => { e.stopPropagation(); user = true; play(); });
+  // a click on the picture plays or pauses it; nothing sits on top of it while it's paused
+  scr.addEventListener('click', () => { if (section.classList.contains('real')) return; user = true; playing ? pause() : play(); });
+  chaps.forEach((c, j) => $('button', c).addEventListener('click', () => { user = true; t = START[j] + 0.001; ch = -1; render(); play(); }));
 
   render();
   if (still) { pause(); return; }

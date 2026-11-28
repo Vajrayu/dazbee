@@ -7,37 +7,37 @@ import { $, $$, clamp, still, esc, words, burst } from './util.js';
 const B = '/v6/brimble/';
 // tone = the section colour while this concept is on (always dark text on it)
 export const CONCEPTS = [
-  { k: 'swap', who: 'Cutting sugar', name: 'The swap', kind: 'photo', img: 'swap', pos: '64% 62%', bg: '#f6f1ea', fg: '#24140c', acc: '#e8412c',
+  { k: 'swap', who: 'People cutting sugar', name: 'The swap', kind: 'photo', img: 'swap', pos: '64% 62%', bg: '#f6f1ea', fg: '#24140c', acc: '#e8412c',
     head: 'All the fizz. 3\u00a0g of sugar.', cta: 'Try the mixed pack', tone: '#ffc21a', for: 'people cutting sugar who still want the fizz', why: 'Leads with what they keep, not what they give up.' },
-  { k: 'picnic', who: 'Long lunches', name: 'The long lunch', kind: 'photo', img: 'picnic', pos: '52% 62%', bg: '#f3f1e4', fg: '#1d2a12', acc: '#2f7a2f',
+  { k: 'picnic', who: 'Picnic planners', name: 'The long lunch', kind: 'photo', img: 'picnic', pos: '52% 62%', bg: '#f3f1e4', fg: '#1d2a12', acc: '#2f7a2f',
     head: 'Pack it for the long lunch.', cta: 'Get the picnic pack', tone: '#c8f04a', for: 'people who buy for the plan, not the drink', why: 'Sells the afternoon. The can just comes along.' },
-  { k: 'night', who: 'Not drinking tonight', name: 'Still in the round', kind: 'photo', img: 'night', pos: '42% 55%', bg: '#16120e', fg: '#fff4e6', acc: '#ff6a45',
-    head: 'Not drinking tonight. Still in the round.', cta: 'Find it near you', tone: '#ff8a5c', for: 'people who want something good to hold at the bar', why: 'Nobody asks why. It looks like a real drink.' },
-  { k: 'gym', who: 'After the gym', name: 'The cooldown', kind: 'pack', can: 'mint', shape: 'circle', bg: '#0f7a55', fg: '#eafff4', acc: '#7ee0b8',
+  { k: 'night', who: 'Designated drivers', name: 'Still in the round', kind: 'photo', img: 'night', pos: '42% 55%', bg: '#16120e', fg: '#fff4e6', acc: '#ff6a45',
+    head: 'Not drinking tonight. Still in the round.', cta: 'Find it near you', tone: '#ff8a5c', for: 'people driving tonight who still want something good to hold at the bar', why: 'Nobody asks why. It looks like a real drink.' },
+  { k: 'gym', who: 'Gym-goers', name: 'The cooldown', kind: 'pack', can: 'mint', shape: 'circle', bg: '#0f7a55', fg: '#eafff4', acc: '#7ee0b8',
     head: 'The cold one after the cooldown.', sticker: '3\u00a0g sugar', cta: 'Grab a mint', tone: '#7ee0b8', for: 'people who train and want a reward that fits', why: 'Hooks onto a habit they already have.' },
-  { k: 'slump', who: 'The 3 pm slump', name: '3 PM', kind: 'type', can: 'yuzu', word: '3 PM', bg: '#ffc21a', fg: '#1b1b1b', acc: '#ff4f2b',
+  { k: 'slump', who: 'Office workers', name: '3 PM', kind: 'type', can: 'yuzu', word: '3 PM', bg: '#ffc21a', fg: '#1b1b1b', acc: '#ff4f2b',
     head: 'calls for yuzu.', cta: 'Stock the desk', tone: '#ffe27a', for: 'desk workers who reach for something mid-afternoon', why: 'Names the exact moment they reach for a drink.' },
-  { k: 'kitchen', who: 'Parents', name: 'Say yes', kind: 'photo', img: 'kitchen', pos: '46% 56%', bg: '#f7efe2', fg: '#22311d', acc: '#2f7a5b',
+  { k: 'kitchen', who: 'Busy parents', name: 'Say yes', kind: 'photo', img: 'kitchen', pos: '46% 56%', bg: '#f7efe2', fg: '#22311d', acc: '#2f7a5b',
     head: 'The fizzy drink you can say yes to.', cta: 'Shop the family box', tone: '#8fd0ff', for: 'parents who want a treat they don’t have to ration', why: 'Turns the no into a yes.' },
-  { k: 'host', who: 'Hosting friends', name: 'Everyone gets one', kind: 'pack', can: 'berry', shape: 'burst', bg: '#d61f69', fg: '#fff0f5', acc: '#ffc21a',
+  { k: 'host', who: 'Party hosts', name: 'Everyone gets one', kind: 'pack', can: 'berry', shape: 'burst', bg: '#d61f69', fg: '#fff0f5', acc: '#ffc21a',
     head: 'Everyone gets a fizz.', sticker: 'The mixed box', cta: 'Order the party box', tone: '#ff9cc2', for: 'hosts who think about the guest who isn’t drinking', why: 'Makes them the host who thought of everyone.' },
-  { k: 'numbers', who: 'Numbers people', name: 'Three grams', kind: 'stat', can: 'pear', big: '3\u00a0g', bg: '#fff4e2', fg: '#1b1b1b', acc: '#ff4f2b',
-    head: 'of sugar a can. The fizz stays.', cta: 'See the label', tone: '#ffb27a', for: 'people who check the label before the price', why: 'One number they can check for themselves.' },
-  { k: 'botanical', who: 'Label readers', name: 'The short label', kind: 'photo', img: 'botanical', pos: '50% 60%', bg: '#f8efdc', fg: '#2f3f22', acc: '#5e8f1f',
+  { k: 'numbers', who: 'Calorie counters', name: 'Three grams', kind: 'stat', can: 'pear', big: '3\u00a0g', bg: '#fff4e2', fg: '#1b1b1b', acc: '#ff4f2b',
+    head: 'of sugar a can. The fizz stays.', cta: 'See the label', tone: '#ffb27a', for: 'people who check the calories before the price', why: 'One number they can check for themselves.' },
+  { k: 'botanical', who: 'Ingredient checkers', name: 'The short label', kind: 'photo', img: 'botanical', pos: '50% 60%', bg: '#f8efdc', fg: '#2f3f22', acc: '#5e8f1f',
     head: 'Mint, cucumber, lime. That’s the label.', cta: 'Read the label', tone: '#9ff0c9', for: 'people who read every ingredient', why: 'Nothing to look up, so nothing to doubt.' },
-  { k: 'day31', who: 'Day 31 of January', name: 'Day 31', kind: 'type', can: 'pear', word: 'DAY 31', bg: '#ff4f2b', fg: '#fff4e2', acc: '#ffc21a',
+  { k: 'day31', who: 'Dry January finishers', name: 'Day 31', kind: 'type', can: 'pear', word: 'DAY 31', bg: '#ff4f2b', fg: '#fff4e2', acc: '#ffc21a',
     head: 'tastes like pear.', cta: 'Finish strong', tone: '#ff8a5c', for: 'people who made it through a dry January', why: 'Rewards the people who stuck with it.' },
-  { k: 'mix', who: 'Home mixers', name: 'Mix it', kind: 'pack', can: 'mint', shape: 'stripes', bg: '#2443f0', fg: '#ffffff', acc: '#7ee0b8',
+  { k: 'mix', who: 'Home bartenders', name: 'Mix it', kind: 'pack', can: 'mint', shape: 'stripes', bg: '#2443f0', fg: '#ffffff', acc: '#7ee0b8',
     head: 'Mix it. Or don’t.', sticker: 'Mixes with anything', cta: 'Get mixing', tone: '#8fd0ff', for: 'people who make drinks at home', why: 'Fits the nights in and the nights out.' },
-  { k: 'popart', who: 'Here for the colour', name: 'Turned up', kind: 'photo', img: 'popart', pos: '46% 50%', bg: '#ffc21a', fg: '#3a0f1e', acc: '#e3245b',
+  { k: 'popart', who: 'Impulse buyers', name: 'Turned up', kind: 'photo', img: 'popart', pos: '46% 50%', bg: '#ffc21a', fg: '#3a0f1e', acc: '#e3245b',
     head: 'Raspberry, turned up.', cta: 'Get the berry can', tone: '#ff9cc2', for: 'people who buy on colour and mood', why: 'One loud colour that stops the thumb.' },
-  { k: 'commute', who: 'The ride home', name: 'Ride home', kind: 'pack', can: 'yuzu', shape: 'dots', bg: '#1b1b1b', fg: '#ffc21a', acc: '#ffc21a',
+  { k: 'commute', who: 'Commuters', name: 'Ride home', kind: 'pack', can: 'yuzu', shape: 'dots', bg: '#1b1b1b', fg: '#ffc21a', acc: '#ffc21a',
     head: 'The ride home deserves a fizz.', sticker: 'Cold at the station', cta: 'Find it near you', tone: '#ffe27a', for: 'commuters deciding what to grab on the way home', why: 'Catches them at the moment they decide.' },
-  { k: 'walk', who: 'Weekend walkers', name: 'Packs light', kind: 'pack', can: 'berry', shape: 'circle', bg: '#ff8a1f', fg: '#2a1206', acc: '#fff4e2',
+  { k: 'walk', who: 'Weekend hikers', name: 'Packs light', kind: 'pack', can: 'berry', shape: 'circle', bg: '#ff8a1f', fg: '#2a1206', acc: '#fff4e2',
     head: 'Packs light. Pops loud.', sticker: 'Fits any side pocket', cta: 'Pack a few', tone: '#ffb27a', for: 'people who plan the weekend outdoors', why: 'Speaks to the trip, not the drink.' },
-  { k: 'flavour', who: 'Flavour hunters', name: 'Yuzu', kind: 'type', can: 'yuzu', word: 'YUZU', bg: '#0b3d2c', fg: '#c8f04a', acc: '#ffc21a',
+  { k: 'flavour', who: 'Foodies', name: 'Yuzu', kind: 'type', can: 'yuzu', word: 'YUZU', bg: '#0b3d2c', fg: '#c8f04a', acc: '#ffc21a',
     head: 'Look it up after.', cta: 'Try something new', tone: '#c8f04a', for: 'people who always order the flavour they don’t know', why: 'Curiosity sells the first can.' },
-  { k: 'curious', who: 'Sober curious', name: 'Start with pear', kind: 'pack', can: 'pear', shape: 'burst', bg: '#ffe9d6', fg: '#3a1a10', acc: '#ff4f2b',
+  { k: 'curious', who: 'Light drinkers', name: 'Start with pear', kind: 'pack', can: 'pear', shape: 'burst', bg: '#ffe9d6', fg: '#3a1a10', acc: '#ff4f2b',
     head: 'Curious? Start with pear.', sticker: 'No lecture', cta: 'Start here', tone: '#ff9cc2', for: 'people trying a few nights off', why: 'An easy first step, with no lecture.' },
 ];
 export const SIZES = [
@@ -159,7 +159,7 @@ export function studio(section) {
     note.classList.add('in');
     // the buyer's name, printed huge behind everything
     word.classList.remove('in'); void word.offsetWidth;
-    word.textContent = c.who; word.classList.add('in');
+    word.textContent = c.who; word.style.setProperty('--wl', c.who.length); word.classList.add('in');
   };
 
   const stopAuto = () => { if (st.auto) { st.auto = false; card.classList.remove('auto'); pauseBtn.hidden = true; } };
@@ -177,19 +177,26 @@ export function studio(section) {
     ad.style.setProperty('--ox', `${ox}px`); ad.style.setProperty('--oy', `${oy}px`);
     ad.style.setProperty('--rad', `${Math.ceil(Math.max(...[[0, 0], [r.width, 0], [0, r.height], [r.width, r.height]].map(([x, y]) => Math.hypot(x - ox, y - oy)))) + 20}px`);
     if (!still) ad.classList.add('enter');
-    gate.hidden = false; stage.classList.add('gated');
+    stage.classList.add('gated');
     note.classList.add('away');
-    word.textContent = 'Your buyer'; word.classList.remove('in'); void word.offsetWidth; word.classList.add('in');
-    setTimeout(() => $('input', gate).focus({ preventScroll: true }), still ? 0 : 500);
+    word.textContent = 'Your buyer'; word.style.setProperty('--wl', 10); word.classList.remove('in'); void word.offsetWidth; word.classList.add('in');
+    if (gate.showModal) gate.showModal(); else gate.setAttribute('open', '');
+    $('input', gate).focus({ preventScroll: true });
   };
   const closeGate = (back = true) => {
-    st.gate = false; gate.hidden = true; stage.classList.remove('gated'); note.classList.remove('away');
+    st.gate = false; if (gate.open) { if (gate.close) gate.close(); else gate.removeAttribute('open'); }
+    stage.classList.remove('gated'); note.classList.remove('away');
     $$('.x-ghost', box).forEach((n) => n.remove());
     $('[data-more]', cEl).classList.remove('on');
     if (back) setConcept(st.c);
   };
   $('[data-mgate-x]', gate).addEventListener('click', () => { closeGate(); $('[data-more]', cEl).focus(); });
-  gate.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeGate(); $('[data-more]', cEl).focus(); } });
+  gate.addEventListener('cancel', (e) => { e.preventDefault(); closeGate(); $('[data-more]', cEl).focus(); });
+  // a click on the blurred page closes it; its links close it and go
+  gate.addEventListener('click', (e) => {
+    if (e.target === gate) { closeGate(); return; }
+    if (e.target.closest('a')) closeGate(false);
+  });
   $('[data-mgate-f]', gate).addEventListener('submit', (e) => {
     e.preventDefault();
     const inp = $('input', gate), v = inp.value.trim();
@@ -204,6 +211,7 @@ export function studio(section) {
       const btn = e.submitter || $('button[type=submit]', gate), br = btn.getBoundingClientRect();
       burst(br.left + br.width / 2, br.top + br.height / 2, 22);
       setTimeout(() => {
+        closeGate(false);
         document.getElementById('pricing').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
         setTimeout(() => form.elements.name.focus({ preventScroll: true }), still ? 0 : 700);
       }, still ? 0 : 350);
@@ -240,7 +248,7 @@ export function studio(section) {
   };
   new IntersectionObserver(([en]) => {
     clearInterval(timer);
-    if (en.isIntersecting && st.auto) timer = setInterval(step, 3200);
+    if (en.isIntersecting && st.auto) timer = setInterval(step, 5600);
   }, { threshold: 0.4 }).observe(card);
   section.addEventListener('pointerdown', (e) => { if (e.target.closest('.cchip,.schip')) stopAuto(); });
   pauseBtn.addEventListener('click', () => { stopAuto(); clearInterval(timer); });

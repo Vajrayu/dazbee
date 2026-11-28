@@ -126,7 +126,8 @@ export function hero() {
 
   function frame(p) {
     const { vw, vh, s0, s1, p0x, p0y } = geo;
-    const e = ease(clamp((p - 0.04) / 0.86));
+    // the move ends as soon as the screen fills the window, and the page takes over right there
+    const e = ease(clamp((p - 0.03) / 0.69));
     const s = s0 * Math.pow(s1 / s0, e);
     const px = lerp(p0x, vw / 2, e), py = lerp(p0y, vh / 2, e);
     const tx = px - cx * s, ty = py - cy * s;
@@ -143,7 +144,7 @@ export function hero() {
     copy.style.pointerEvents = c > 0.5 ? 'none' : '';
     hint.style.opacity = String(1 - clamp(p / 0.08));
     setNav(p > 0.16);
-    app.style.opacity = String(1 - clamp((p - 0.9) / 0.08));
+    app.style.opacity = String(1 - clamp((p - 0.71) / 0.06));
   }
 
   function setNav(solid) {
@@ -184,7 +185,7 @@ export function hero() {
     const track = root.offsetHeight - stage.clientHeight;
     const p = clamp(window.scrollY / track);
     frame(p);
-    if (p >= 1) finish();
+    if (p >= 0.78) finish();
   }
 
   measure(); frame(0);

@@ -3,6 +3,7 @@ import './try.css';
 import './bold.css';
 import './v62.css';
 import './v63.css';
+import './v64.css';
 import { $, $$, clamp, still, burst } from './util.js';
 import { hero } from './hero.js';
 import { film } from './film.js';
@@ -16,18 +17,6 @@ studio($('[data-mix]'));
 tryOut($('[data-try]'));
 alive({ concepts: CONCEPTS });
 
-/* ---------- how it works: pick a step to see it (no timer) ---------- */
-const acc = $('[data-acc]');
-const items = $$('li', acc);
-const frameEl = $('[data-panels]');
-const panels = $$('.pn', frameEl);
-function show(i) {
-  items.forEach((li, j) => { li.classList.toggle('on', j === i); $('button', li).setAttribute('aria-expanded', String(j === i)); });
-  panels.forEach((pn, j) => pn.classList.toggle('on', j === i));
-  frameEl.dataset.step = i;
-}
-items.forEach((li, i) => $('button', li).addEventListener('click', () => show(i)));
-show(0);
 
 /* ---------- founding pricing form (not sent anywhere yet) ---------- */
 const form = $('[data-form]'), note = $('[data-form-note]');

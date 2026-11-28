@@ -1,0 +1,171 @@
+/* Dazbee v6.4 (2026-11-29): Yuvaraj's notes on v6.3. The page arrives sooner, the buyer tags sit in the photo,
+   the film tells the whole story (How it works folded in), slower tours, clearer buyer names, a real sign-up dialog. */
+
+/* ---------- 1. the move into the laptop is shorter, so the page arrives sooner ---------- */
+.hero{height:270vh}
+
+/* ---------- 2. buyer tags: soft labels pinned to the fruit, so they sit in the photo ---------- */
+.htag-sw{animation:none}
+.htag-sw::before,.htag-sw::after{content:"";position:absolute;left:50%;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;transition:opacity .2s}
+.htag-sw::before{z-index:1;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.26),0 1px 6px rgba(0,0,0,.4)}
+.htag-sw::after{border:1.5px solid rgba(255,255,255,.85);animation:hpulse 2.6s ease-out var(--d,0s) infinite}
+@keyframes hpulse{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}
+.htag-str{width:1px;background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.5));box-shadow:none}
+.htag-card{gap:.55em;margin-top:0;padding:.66em 1em .66em .8em;border-radius:999px;background:rgba(16,18,14,.42);color:#fff;
+  -webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+  font:500 clamp(13px,.88vw,17px)/1 var(--sans);letter-spacing:-.01em;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 10px 26px -10px rgba(0,0,0,.55)}
+.htag-card::before{display:none}
+.htag-card>i{width:.6em;height:.6em;background:var(--c);box-shadow:0 0 0 2px rgba(255,255,255,.22)}
+.htag:hover .htag-card{transform:translateY(-2px);background:rgba(16,18,14,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 14px 30px -10px rgba(0,0,0,.6)}
+.htag:active .htag-card{transform:scale(.97);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.htag.flying .htag-sw::before,.htag.flying .htag-sw::after{opacity:0}
+@media (prefers-reduced-motion:reduce){.htag-sw::after{animation:none;opacity:0}}
+
+/* ---------- 3. One brief in: the film is How it works now ---------- */
+.fchap li.on button>em{max-height:6em}
+/* the play button only shows before it has ever played, and never over the middle of the picture */
+.fplay{left:auto;top:auto;right:18px;bottom:18px;margin:0;width:64px;height:64px}
+.fplay i{border-left-width:19px;border-top-width:11px;border-bottom-width:11px;margin-left:6px}
+.film.started .fplay{display:none}
+.film:not(.real) .player-screen{cursor:pointer}
+
+/* every size: you change one, the others follow */
+.fs-sizes .fs-h{margin-bottom:0}
+.fsz-tools{margin-left:auto;display:flex;align-items:center;gap:10px;background:#fff;padding:10px 14px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.fs-h>.fsz-tools em{font-style:normal;font-size:15px;color:var(--muted);margin-right:2px}
+.fsz-tools i{width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.18);transition:box-shadow .25s}
+.fs-sizes.e-color .fsz-tools .sw-sun{box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px var(--ink)}
+.fs-sizes{display:flex;flex-direction:column}
+.fsz{flex:1;align-items:center;margin:0;padding-top:30px}
+.fz{position:relative}
+.fs-sizes .fz .hl{display:grid;justify-items:start}
+.fs-sizes .fz .hl em,.fr-ad .hl em{display:block;grid-area:1/1;transition:opacity .25s var(--dl,0s),background-color .3s var(--dl,0s),color .3s var(--dl,0s),padding .3s var(--dl,0s)}
+.fs-sizes .fz .hl .b,.fr-ad .hl .b{opacity:0}
+.fs-sizes.e-edit .fz-main .hl .a,.fs-sizes.e-sync .fz .hl .a{opacity:0}
+.fs-sizes.e-edit .fz-main .hl .b,.fs-sizes.e-sync .fz .hl .b{opacity:1}
+.fs-sizes.e-edit .fz .ad b{animation:none}
+.fs-sizes.e-sync .fz:not(.fz-main) .ad b.hl{animation:flash .8s var(--dl,0s) both}
+.fz-main .caret{display:none;background:#fff}
+.fs-sizes.e-edit:not(.e-sync) .fz-main .caret{display:inline-block}
+.fs-sizes.e-edit .fz-main .ad{box-shadow:0 0 0 3px var(--cobalt),0 20px 40px -24px rgba(40,30,20,.6)}
+.fz-main>span{color:var(--cobalt);font-weight:500}
+.fs-sizes.e-color .fz .hl .b{background:#ffc21a;color:var(--ink);text-shadow:none;padding:.08em .28em;border-radius:.22em}
+.fz>u{position:absolute;left:50%;top:-38px;translate:-50% 0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:999px;background:#ddf3e8;color:#0d7a4c;font:600 13px/1 var(--sans);opacity:0}
+.fz>u::before{content:"✓ "}
+.fs-sizes.e-sync .fz>u{animation:upd .5s var(--spring) calc(var(--dl,0s) + .15s) both}
+.fs-sizes.e-color .fz>u{animation:upd2 .5s var(--spring) calc(var(--dl,0s) + .15s) both}
+@keyframes upd{from{opacity:0;transform:translateY(8px) scale(.7)}to{opacity:1;transform:none}}
+@keyframes upd2{from{opacity:0;transform:translateY(8px) scale(.7)}to{opacity:1;transform:none}}
+
+/* client review: a back and forth on the ad, then the sign-off */
+.fr-ad img{transition:transform .9s var(--spring2);transform-origin:62% 70%}
+.fs-review.e-m2 .fr-ad img{transform:scale(1.08)}
+.fr-ad .hl{display:grid}
+.fs-review.e-m4 .fr-ad .hl .a{opacity:0}
+.fs-review.e-m4 .fr-ad .hl .b{opacity:1}
+.fpin{position:absolute;z-index:3;width:36px;height:36px;border-radius:50%;background:#2443f0;color:#fff;font:700 16px/36px var(--sans);text-align:center;font-style:normal;
+  box-shadow:0 0 0 3px #fff,0 8px 18px rgba(0,0,0,.35);opacity:0;transform:scale(.3);transition:opacity .3s,transform .5s var(--spring)}
+.fpin.p1{left:30%;top:38%}
+.fpin.p2{left:6%;bottom:27%}
+.fs-review.e-t1 .p1,.fs-review.e-t3 .p2{opacity:1;transform:none}
+.fs-review.e-ok .fpin{opacity:0;transform:scale(.3)}
+.fr-thread{padding:0;gap:0;overflow:hidden}
+.fr-top{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line);font-size:16px;color:var(--muted)}
+.fr-top b{color:var(--ink)}
+.fr-who{display:flex}
+.fr-who i{width:30px;height:30px;margin-left:-7px;border-radius:50%;background:var(--c);color:#fff;font:700 13px/30px var(--sans);text-align:center;font-style:normal;box-shadow:0 0 0 2.5px #fff}
+.fr-list{flex:1;display:flex;flex-direction:column;gap:16px;padding:22px}
+.fr-list .fmsg{display:none;opacity:1;animation:none;align-items:flex-start}
+.fr-list .fmsg p{background:var(--paper);border-radius:4px 16px 16px 16px;padding:11px 16px 13px;font-size:18px;line-height:1.4;max-width:470px}
+.fr-list .fmsg.us{flex-direction:row-reverse}
+.fr-list .fmsg.us p{background:#e9eefe;border-radius:16px 4px 16px 16px}
+.fr-list .fmsg p b{font-size:14px;margin-bottom:3px}
+.fr-list .fmsg p b u{text-decoration:none;display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;border-radius:50%;background:#2443f0;color:#fff;font-size:12px;vertical-align:1px}
+.fr-list .fmsg .t{display:none}
+.fr-list .fmsg .dots{display:inline-flex;gap:5px;padding:8px 0 2px}
+.fr-list .fmsg .dots i{width:7px;height:7px;border-radius:50%;background:var(--muted);font-size:0;animation:dot 1s infinite}
+.fr-list .fmsg .dots i:nth-child(2){animation-delay:.15s}.fr-list .fmsg .dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.fs-review.e-t1 .fmsg:nth-child(1),.fs-review.e-t2 .fmsg:nth-child(2),.fs-review.e-t3 .fmsg:nth-child(3),.fs-review.e-t4 .fmsg:nth-child(4){display:flex;animation:up .4s var(--spring2) both}
+.fs-review.e-m1 .fmsg:nth-child(1) .t,.fs-review.e-m2 .fmsg:nth-child(2) .t,.fs-review.e-m3 .fmsg:nth-child(3) .t,.fs-review.e-m4 .fmsg:nth-child(4) .t{display:block}
+.fs-review.e-m1 .fmsg:nth-child(1) .dots,.fs-review.e-m2 .fmsg:nth-child(2) .dots,.fs-review.e-m3 .fmsg:nth-child(3) .dots,.fs-review.e-m4 .fmsg:nth-child(4) .dots{display:none}
+.fr-thread .f-approve{margin:0 22px 22px}
+
+/* hand off: the approved ads, and where they go */
+.fh-grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:26px;align-items:stretch;max-width:1160px;margin-top:34px}
+.fh-pack{background:#fff;border-radius:20px;padding:20px 22px 22px;box-shadow:0 0 0 1px var(--line)}
+.fh-stack{position:relative;height:250px}
+.fh-stack img{position:absolute;left:50%;top:50%;width:188px;height:118px;object-fit:cover;border-radius:12px;translate:-50% -50%;box-shadow:0 0 0 3px #fff,0 14px 30px -14px rgba(0,0,0,.55);transition:transform .7s var(--spring2)}
+.fh-stack img:nth-child(1){transform:translate(-26px,-18px) rotate(-9deg)}
+.fh-stack img:nth-child(2){transform:translate(-8px,-6px) rotate(-3deg)}
+.fh-stack img:nth-child(3){transform:translate(10px,6px) rotate(3deg)}
+.fh-stack img:nth-child(4){transform:translate(26px,18px) rotate(8deg)}
+.fs-hand.e-sent .fh-stack img{transform:translate(0,0) rotate(0deg)}
+.fh-pack p{margin-top:12px}
+.fh-pack p b{display:block;font-size:20px;letter-spacing:-.02em}
+.fh-pack p span{color:var(--muted);font-size:15px}
+.fh-dest{background:#fff;border-radius:20px;padding:4px 24px;box-shadow:0 0 0 1px var(--line)}
+.fd{--sd:0s;display:grid;grid-template-columns:46px minmax(0,1fr) 110px 196px;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);opacity:0}
+.fd:last-child{border:0}
+.fd:nth-child(2){--sd:.3s}.fd:nth-child(3){--sd:.6s}.fd:nth-child(4){--sd:.9s}
+.fd-ic{width:46px;height:46px;border-radius:12px;background:var(--c);color:#fff;font:800 20px/46px var(--sans);text-align:center;font-style:normal}
+.fd>span{font-weight:600;font-size:19px;letter-spacing:-.01em}
+.fd>span em{display:block;margin-top:3px;font-style:normal;font-weight:400;font-size:14px;color:var(--muted)}
+.fd u{display:block;height:6px;border-radius:6px;background:var(--paper-2);overflow:hidden}
+.fd u i{display:block;height:100%;background:var(--leaf);transform:scaleX(0);transform-origin:0 50%}
+.fd b{justify-self:end;display:grid;justify-items:end;font:500 14px var(--mono);padding:8px 12px;border-radius:999px;background:var(--paper-2);color:var(--ink-2);transition:background-color .3s calc(var(--sd) + 1s),color .3s calc(var(--sd) + 1s)}
+.fd b em{grid-area:1/1;font-style:normal;transition:opacity .2s calc(var(--sd) + 1s)}
+.fd b .b{opacity:0}
+.fs-hand.e-rows .fd{animation:slide .55s var(--spring2) calc(var(--sd) / 3) both}
+.fs-hand.e-sent .fd u i{transform:scaleX(1);transition:transform 1s cubic-bezier(.4,0,.2,1) var(--sd)}
+.fs-hand.e-sent .fd b{background:#ddf3e8;color:#0d7a4c}
+.fs-hand.e-sent .fd b .a{opacity:0}
+.fs-hand.e-sent .fd b .b{opacity:1}
+
+/* ---------- 4. Pick a buyer: long buyer names get a smaller watermark ---------- */
+.mix-word{font-size:min(clamp(110px,14vw,230px),calc(175vw / var(--wl,10)))}
+
+/* the sign-up card is a dialog over the blurred page */
+.gate-dlg{width:min(540px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:26px;background:#fff;color:var(--ink);overflow:auto;
+  box-shadow:0 0 0 2.5px var(--ink),12px 12px 0 var(--tomato),0 50px 120px -30px rgba(0,0,0,.55)}
+.gate-dlg[open]{animation:gdin .5s var(--spring2) both}
+.gate-dlg::backdrop{background:rgba(22,23,27,.42);-webkit-backdrop-filter:blur(10px) saturate(.9);backdrop-filter:blur(10px) saturate(.9)}
+@keyframes gdin{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.gd-art{height:150px;display:flex;justify-content:center;align-items:flex-end;overflow:hidden;border-bottom:2px solid var(--ink);
+  background:var(--paper) var(--halftone,none) right -160px top -230px/440px no-repeat}
+.gd-ad{position:relative;flex:none;width:122px;height:134px;margin:0 5px -22px;padding:13px 12px;border-radius:12px;background:var(--c);rotate:var(--r);box-shadow:0 0 0 2px var(--ink),4px 4px 0 var(--ink);display:flex;flex-direction:column;gap:6px}
+.gd-ad:nth-child(2){margin-bottom:-8px}
+.gd-ad s{text-decoration:none;font:600 11px/1 var(--sans);color:rgba(22,23,27,.7);margin-bottom:4px}
+.gd-ad b{display:block;height:9px;border-radius:5px;background:rgba(22,23,27,.82)}
+.gd-ad b+b{width:62%}
+.gd-ad em{margin-top:auto;margin-bottom:18px;font:500 10.5px/1.2 var(--mono);font-style:normal;color:var(--ink)}
+.gd-body{padding:26px 32px 26px;display:grid;gap:14px}
+.gd-body h3{margin:0;padding-right:20px;font:800 30px/1.03 var(--sans);letter-spacing:-.04em}
+.gd-body>p{margin:0;font-size:16.5px;line-height:1.45;color:var(--ink-2)}
+.gd-f{display:grid;gap:8px;margin-top:6px}
+.gd-f label{font:500 13.5px var(--sans);color:var(--ink-2)}
+.gd-row{display:flex;gap:8px}
+.gd-row input{flex:1;min-width:0;height:52px;padding:0 16px;border:0;border-radius:12px;background:var(--paper);font:500 16px var(--sans);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line-2);outline:0;transition:box-shadow .2s}
+.gd-row input:focus{box-shadow:inset 0 0 0 2px var(--ink)}
+.gd-row input[aria-invalid="true"]{box-shadow:inset 0 0 0 2px var(--tomato)}
+.gd-row .btn{height:52px;white-space:nowrap}
+.gd-price{margin:2px 0 0;padding:12px 14px;border-radius:12px;background:#fff4d6;font-size:15px;line-height:1.4;color:var(--ink)}
+.gd-alt{margin:0;display:flex;flex-wrap:wrap;gap:10px;font-size:14.5px;color:var(--ink-2)}
+.gd-alt a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.gd-x{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;right:14px;top:14px;z-index:2;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--ink);display:grid;place-items:center;transition:transform .2s var(--spring)}
+.gd-x:hover{transform:scale(1.06)}.gd-x:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.gd-x i{position:relative;width:16px;height:16px}
+.gd-x i::before,.gd-x i::after{content:"";position:absolute;left:50%;top:0;width:2.5px;height:100%;margin-left:-1.25px;border-radius:2px;background:var(--ink);rotate:45deg}
+.gd-x i::after{rotate:-45deg}
+.gate-dlg.shake{animation:shake .45s}
+@media (max-width:560px){
+  .gd-row{flex-direction:column}
+  .gd-row input{flex:none}
+  .gd-alt span{display:none}
+  .gd-alt{column-gap:16px}
+  .gd-body{padding:22px 20px}
+  .gd-body h3{font-size:25px}
+  .gd-art{height:120px}
+  .gd-ad{width:98px;height:112px;margin:0 3px -22px}
+}

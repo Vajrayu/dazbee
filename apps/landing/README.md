@@ -16,20 +16,20 @@ dazbee.com is a Cloudflare Pages site uploaded by hand: build, then upload `dist
 ## Layout
 
 ```
-index.html          the page, its sections in order: hero (tree into the laptop), see it, one brief in (film),
-                    pick a buyer / pick a size, try it, how it works, agencies, pricing, questions, closing
+index.html          the page, its sections in order: hero (tree into the laptop), how it works (the film),
+                    pick a buyer / pick a size, try it, the loop, agencies, pricing, questions, closing
 privacy/, terms/    the privacy and terms pages, built beside the page (vite.config.js)
-src/main.js         entry: styles, nav, how it works, the founding form's checks, and each section's script
+src/main.js         entry: styles, the founding form's checks, and each section's script
 src/hero.js         the opening: the tree photo zooms into the laptop, whose screen is the live app markup
                     warped onto it (matrix3d); buyer tags hang from the tree and fly into the laptop
 src/scene.js        the hero photos and where each one's laptop screen and tag spots sit, in the photo's pixels;
                     ?scene=<name> previews another photo
-src/film.js         "One brief in": a short film of the product, drawn in code, in chapters
+src/film.js         "One brief in" (How it works): a short film of the product, drawn in code, in chapters
 src/studio.js       "Pick a buyer, pick a size": every buyer's concept in every ad size (CONCEPTS lives here)
 src/try.js, tryset.js, cad.js   "Try it": the brief form and the ready-made concepts it shows
 src/brand.js        a brand typed in Try it replaces the example brand everywhere on the page
 src/alive.js        small touches: the headline rises on load, buttons lean to the pointer, a scroll line
-src/*.css           base.css holds the tokens; bold.css, v62.css and v63.css are later layers, loaded in that order
+src/*.css           base.css holds the tokens; bold.css, v62.css, v63.css and v64.css are later layers, loaded in that order
 public/             served as is: fonts (Host Grotesk, Geist Mono), the hero photos (v6/scene), the example
                     brand's ad images (v6/brimble), favicon, icon, share image, site.css for privacy/terms
 ```
