@@ -1,598 +1,497 @@
 <!doctype html>
-<html lang="en" data-type="software" data-motion>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Dazbee: distinct ad concepts for paid social agencies</title>
-    <meta
-      name="description"
-      content="Dazbee turns an agreed brief into distinct concept routes, built as editable banners in every Meta size and signed off by the client on the work itself."
-    />
-    <meta name="site-kind" content="software" />
-    <meta name="page-type" content="software" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Dazbee: distinct ad concepts for paid social agencies" />
-    <meta
-      property="og:description"
-      content="Different routes from one brief, in every Meta size, with client sign-off on the work itself."
-    />
-    <meta property="og:url" content="https://dazbee.com/" />
-    <meta property="og:image" content="https://dazbee.com/share.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#f7f5ef" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="canonical" href="https://dazbee.com/" />
-    <link
-      rel="preload"
-      as="image"
-      href="/images/valley-pixel-1600.webp"
-      imagesrcset="/images/valley-pixel-800.webp 800w, /images/valley-pixel-1600.webp 1600w"
-      imagesizes="100vw"
-    />
-    <script>
-      document.documentElement.classList.add('js')
-    </script>
-  </head>
-  <body>
-    <!--
-  Moments: the hero valley (smooth sky, land in blocks, a lens; WebGL), the pinned city that the brief turns from one
-  plain ad into six routes, the try-out, the pinned how chapters, the valley behind the closing call.
--->
-    <header class="nav" data-nav>
-      <div class="wrap nav__bar">
-        <a class="skip" href="#top">Skip to content</a>
-        <a class="logo" href="#top" aria-label="Dazbee, back to top">
-          <span class="logo__mark" aria-hidden="true"><i></i><i></i><i></i></span>dazbee
-        </a>
-        <nav class="nav__links" aria-label="Main">
-          <a href="#city">Product</a>
-          <a href="#how">How it works</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <a class="btn btn--ink nav__cta" href="#pilot"
-          >Join the pilot<svg class="arrow arrow--up" viewBox="0 0 12 12" aria-hidden="true">
-            <path d="M3 9 9 3M4 3h5v5" /></svg
-        ></a>
-        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu">
-          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-            <path d="M2 6h14M2 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-          </svg>
-        </button>
-      </div>
-      <div class="sheet" id="sheet" hidden>
-        <a href="#city">Product</a>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dazbee: every reason to buy, from one brief</title>
+  <meta name="description" content="Dazbee turns one agreed brief into distinct ad concepts, each written for a different reason to buy, in every size.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dazbee: every reason to buy, from one brief">
+  <meta property="og:description" content="One agreed brief in, a distinct concept for every kind of buyer out, in every size.">
+  <meta property="og:image" content="/v6/scene/mj4.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f5f1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/host-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/host-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/v6/scene/mj4.webp" as="image" fetchpriority="high">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#see">Skip to content</a>
 
+  <header class="nav" data-nav>
+    <div class="nav-in">
+      <a class="wm" href="#top" aria-label="Dazbee home">dazbee</a>
+      <nav class="links" aria-label="Main">
+        <a href="#see">See it</a>
+        <a href="#concepts">Concepts</a>
+        <a href="#try">Try it</a>
         <a href="#how">How it works</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-        <a class="btn btn--lime" href="#pilot">Join the pilot</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <div class="nav-end">
+        <a class="nav-sign" href="#pricing">Sign in</a>
+        <a class="btn btn-ink btn-sm" href="#pricing" data-magnet>Get founding pricing</a>
       </div>
-    </header>
+    </div>
+    <i class="nav-line" data-progress aria-hidden="true"></i>
+  </header>
 
-    <main id="top">
-      <!-- 1. HERO: the valley. Smooth light sky, land in blocks that dissolve into the page; a lens under the pointer -->
-      <section class="hero" aria-labelledby="hero-h" data-hero>
-        <div class="valley" data-valley>
-          <img
-            class="valley__still"
-            src="/images/valley-pixel-1600.webp"
-            srcset="/images/valley-pixel-800.webp 800w, /images/valley-pixel-1600.webp 1600w"
-            sizes="100vw"
-            alt=""
-            width="1600"
-            height="895"
-            fetchpriority="high"
-          />
-          <img
-            class="valley__img"
-            src="/images/valley-2000.webp"
-            alt=""
-            width="2000"
-            height="1119"
-            aria-hidden="true"
-            loading="lazy"
-          />
-          <canvas class="valley__gl" aria-hidden="true"></canvas>
+  <main id="top">
+    <!-- 1. Hero (kept from v6): the first scroll moves into the laptop and its screen becomes the site.
+         Scroll back to the top and the page slides off the tree again (no zoom out). -->
+    <section class="hero" data-hero aria-label="Introduction">
+      <div class="stage" data-stage>
+        <div class="scene" data-scene>
+          <img class="scene-img" data-scene-img alt="" fetchpriority="high">
+          <div class="mist" aria-hidden="true"></div>
         </div>
-        <div class="wrap hero__inner">
-          <h1 id="hero-h" data-split>Distinct ad concepts for <em>paid social agencies.</em></h1>
-          <p class="lead" data-rise>Turn your agreed brief into distinct, editable routes in every Meta size.</p>
-          <div class="btn-row" data-rise>
-            <a class="btn btn--ink" href="#pilot"
-              >Join the pilot<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true">
-                <path d="M1 6h8M5 2.5 8.5 6 5 9.5" /></svg
-            ></a>
-            <a class="btn btn--glass" href="#try">Try it with a brief</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. SEE IT: the real product, a short screen recording (slot until the clip is recorded) -->
-      <section class="clip" id="see" aria-labelledby="clip-h">
-        <div class="wrap clip__head" data-arrive>
-          <h2 id="clip-h">One brief in. <em>Every route, every size out.</em></h2>
-        </div>
-        <div class="wrap" data-arrive>
-          <div class="clip__frame" data-clip>
-            <div class="clip__bar" aria-hidden="true"><i></i><i></i><i></i><span>Brimble · Dry-ish January</span></div>
-            <!-- swap this placeholder for <video src="/media/dazbee-clip.mp4" autoplay muted loop playsinline poster="/media/dazbee-clip.jpg"></video> -->
-            <div class="clip__slot">
-              <span class="clip__play" aria-hidden="true"></span>
-              <p class="px">Product clip goes here</p>
-              <p>
-                30 to 45 seconds of the real app: the brief going in, routes coming out, every size, client sign-off.
-              </p>
+        <div class="screen" data-screen aria-hidden="true">
+          <div class="app" data-app>
+            <div class="app-top">
+              <span class="app-wm">dazbee</span>
+              <span class="crumb">Brimble <i>/</i> Dry-ish January</span>
+              <span class="app-people"><b style="--c:#e8a87c">P</b><b style="--c:#7fb3a6">S</b><b style="--c:#9aa6c9">A</b></span>
+              <span class="app-share">Share with client</span>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- the city: one pinned iso city for the problem, the routes and the sizes (src/scenes/city.js) -->
-      <section class="city" id="city" aria-labelledby="city-h" data-city>
-        <div class="city__pin">
-          <div class="city__stage">
-            <div class="town__camera" data-camera><div class="town__world" data-world></div></div>
-          </div>
-          <div class="city__clouds" aria-hidden="true">
-            <img class="city__cloud" src="/sprites/city/sky/k-cloud-a.webp" alt="" /><img
-              class="city__cloud"
-              src="/sprites/city/sky/k-cloud-b.webp"
-              alt=""
-            /><img class="city__cloud" src="/sprites/city/sky/k-cloud-c.webp" alt="" /><img
-              class="city__cloud"
-              src="/sprites/city/sky/k-cloud-a.webp"
-              alt=""
-            />
-          </div>
-          <div class="city__veil city__veil--full" aria-hidden="true"></div>
-          <div class="city__veil city__veil--side" aria-hidden="true"></div>
-          <div class="city__lead" data-lead>
-            <h2 id="city-h">
-              <span class="ln" data-ln>Meta wants more concepts.</span
-              ><span class="ln ln--em" data-ln>Your team doesn't</span
-              ><span class="ln ln--em" data-ln>have more hours.</span>
-            </h2>
-            <p>
-              So one plain ad goes everywhere. It only speaks to the few people it was made for, in colour here.
-              Everyone else scrolls past.
-            </p>
-          </div>
-          <div class="city__copy">
-            <div class="city__beat" data-beat="drop" aria-hidden="true">
-              <h2>Now put the brief <em>through Dazbee.</em></h2>
-              <p>
-                The same brief your team agreed. Dazbee turns it into distinct concepts, each made for a different
-                buyer. Press run and watch the city.
-              </p>
-            </div>
-            <div class="city__beat city__beat--ads" data-beat="2" aria-hidden="true">
-              <h2>One brief. <em>Six ads, six kinds of buyer.</em></h2>
-              <p>Every person in colour now sees an ad made for them. Point at anyone to meet them.</p>
-              <ol class="city__ads" data-pills></ol>
-            </div>
-            <div class="city__beat" data-beat="3" aria-hidden="true">
-              <h2>Every route, <em>any size.</em></h2>
-              <p>Feed, Stories, a roadside board or a whole wall. Change a route once and every size follows.</p>
-              <p class="city__size" data-size-now aria-live="polite"></p>
-            </div>
-            <div class="city__beat" data-beat="4" aria-hidden="true">
-              <h2>More of the city, <em>each with an ad made for them.</em></h2>
-              <p>Six routes from one brief, in every size you need, ready for your team to edit.</p>
-            </div>
-          </div>
-          <button type="button" class="city__drop" data-drop>
-            <span class="city__drop-mark"><i></i><i></i><i></i></span
-            ><span><b>Brimble brief</b><small data-drop-note>Ready for Dazbee</small></span
-            ><span class="city__run" data-run>Run the brief</span>
-          </button>
-          <i class="city__ripple" data-ripple aria-hidden="true"></i>
-        </div>
-      </section>
-
-      <!-- 4. TRY: the visitor's own brief, four ready-made routes, then the pilot -->
-      <section class="try" id="try" aria-labelledby="try-h" data-try>
-        <div class="wrap">
-          <div class="try__head" data-arrive>
-            <h2 id="try-h">Bring a brief. <em>See four routes.</em></h2>
-            <p>Four different routes from your own brief, each in every Meta size.</p>
-          </div>
-
-          <div class="studio" data-studio>
-            <div class="studio__bar">
-              <span class="studio__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="studio__crumb"
-                ><span class="logo__mark" aria-hidden="true"><i></i><i></i><i></i></span>New brief</span
-              >
-              <ol class="stepper" aria-label="Steps">
-                <li class="is-on" data-dot="brief">Brief</li>
-                <li data-dot="email">Email</li>
-                <li data-dot="ideas">Angles</li>
-                <li data-dot="make">Concepts</li>
-              </ol>
-            </div>
-
-            <div class="studio__body">
-              <!-- step 1: the brief or a prompt -->
-              <form class="step-pane is-on" data-pane-try="brief" novalidate>
-                <div class="seg" role="radiogroup" aria-label="How do you want to start?">
-                  <label class="seg__opt"
-                    ><input type="radio" name="mode" value="brief" checked /><span>I have a brief</span></label
-                  >
-                  <label class="seg__opt"
-                    ><input type="radio" name="mode" value="prompt" /><span>I'll write a prompt</span></label
-                  >
-                </div>
-                <div class="try__fields" data-mode="brief">
-                  <label class="f"
-                    ><span>Paste the brief</span
-                    ><textarea
-                      name="brief"
-                      rows="5"
-                      placeholder="Brand, product, proposition, audience, must-haves. Your own format is fine."
-                    ></textarea>
-                  </label>
-                </div>
-                <div class="try__fields" data-mode="prompt" hidden>
-                  <label class="f"
-                    ><span>What are you selling?</span
-                    ><input name="what" placeholder="A gentle oat cleanser for sensitive skin"
-                  /></label>
-                  <label class="f"
-                    ><span>Who is it for?</span
-                    ><input name="who" placeholder="Women 25 to 40 who have tried three cleansers this year"
-                  /></label>
-                </div>
-                <div class="try__row">
-                  <label class="f f--brand"
-                    ><span>Brand name <em class="muted">(optional)</em></span
-                    ><input name="brand" placeholder="Your client's brand" autocomplete="off"
-                  /></label>
-                  <fieldset class="cats">
-                    <legend>Closest category</legend>
-                    <div class="cats__list" data-cats></div>
-                  </fieldset>
-                </div>
-                <p class="f__err" data-err-brief hidden>Add a few words about the product first, or use a sample.</p>
-                <div class="try__foot">
-                  <button class="btn btn--quiet" type="button" data-sample>Use a sample brief</button>
-                  <button class="btn btn--ink" type="submit">
-                    Continue<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true">
-                      <path d="M1 6h8M5 2.5 8.5 6 5 9.5" />
-                    </svg>
-                  </button>
-                </div>
-              </form>
-
-              <!-- step 2: email -->
-              <form class="step-pane" data-pane-try="email" novalidate hidden>
-                <h3 class="pane-title">Where should we send them?</h3>
-                <p class="muted">We'll send the concepts and a note when pilot places open. Nothing else.</p>
-                <label class="f"
-                  ><span>Work email</span
-                  ><input
-                    name="email"
-                    type="email"
-                    inputmode="email"
-                    autocomplete="email"
-                    placeholder="name@company.com"
-                    required
-                /></label>
-                <p class="f__err" data-err-email hidden>Write an email address with an @, like name@agency.com.</p>
-                <div class="try__foot">
-                  <button class="btn btn--quiet" type="button" data-back>Back</button>
-                  <button class="btn btn--ink" type="submit">
-                    Show me the angles<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true">
-                      <path d="M1 6h8M5 2.5 8.5 6 5 9.5" />
-                    </svg>
-                  </button>
-                </div>
-              </form>
-
-              <!-- step 3: four angles -->
-              <div class="step-pane" data-pane-try="ideas" hidden>
-                <div class="pane-head">
-                  <h3 class="pane-title">Four angles on <span data-brand-name>your brief</span></h3>
-                  <button class="btn btn--lime" type="button" data-gen-all>
-                    Generate all four<span class="spark" aria-hidden="true"></span>
-                  </button>
-                </div>
-                <ol class="ideas" data-ideas></ol>
-              </div>
-
-              <!-- step 4: making, then the concepts -->
-              <div class="step-pane" data-pane-try="make" hidden>
-                <div class="pane-head">
-                  <div>
-                    <h3 class="pane-title" data-make-title>Making your concepts</h3>
-                    <p class="make__status mono" role="status" data-make-status></p>
-                  </div>
-                  <div class="szpick" role="group" aria-label="Size" data-szpick>
-                    <button type="button" data-size-btn="k-11" aria-pressed="false">1:1</button
-                    ><button type="button" class="is-on" data-size-btn="k-45" aria-pressed="true">4:5</button
-                    ><button type="button" data-size-btn="k-916" aria-pressed="false">9:16</button
-                    ><button type="button" data-size-btn="k-191" aria-pressed="false">1.91:1</button>
-                  </div>
-                </div>
-                <div class="concepts" data-concepts></div>
-                <div class="make__foot" data-make-foot hidden>
-                  <p class="muted t-small">
-                    Preview picked from ready-made examples. In the pilot, every route is built from your brief, in
-                    layers your team can edit.
-                  </p>
-                  <div class="try__foot">
-                    <button class="btn btn--quiet" type="button" data-restart>Start over</button>
-                    <a class="btn btn--lime" href="#pilot" data-editable
-                      >Make it editable<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true">
-                        <path d="M1 6h8M5 2.5 8.5 6 5 9.5" /></svg
-                    ></a>
-                  </div>
+            <div class="app-body">
+              <aside class="app-side">
+                <div class="k">The brief</div>
+                <p class="brief-text">Launch Brimble Zero for January. All the fizz, 3 g of sugar. Reach people who still want something good to hold.</p>
+                <div class="k">Brand kit</div>
+                <div class="kit"><i style="--c:#f2c14e"></i><i style="--c:#e85d3f"></i><i style="--c:#2f5d50"></i><i style="--c:#f6efe3"></i><span>Brimble Sans</span></div>
+                <div class="k">Moodboard</div>
+                <div class="mood"><img src="/v6/brimble/picnic-sm.webp" alt=""><img src="/v6/brimble/kitchen-sm.webp" alt=""><img src="/v6/brimble/botanical-sm.webp" alt=""></div>
+              </aside>
+              <div class="app-main">
+                <div class="app-h"><span>Concepts</span><em>Each written for a different reason to buy</em></div>
+                <div class="app-grid">
+                  <figure class="cc"><div class="ad"><img src="/v6/brimble/swap-sm.webp" alt=""><s>brimble</s><b>All the fizz. 3 g of sugar.</b></div><figcaption>For people cutting sugar who still want the fizz</figcaption></figure>
+                  <figure class="cc"><div class="ad"><img src="/v6/brimble/picnic-sm.webp" alt=""><s>brimble</s><b>Pack it for the long lunch.</b></div><figcaption>For people who buy for the plan</figcaption></figure>
+                  <figure class="cc"><div class="ad"><img src="/v6/brimble/night-sm.webp" alt=""><s>brimble</s><b>Not drinking tonight. Still in the round.</b></div><figcaption>For people who want something to hold at the bar</figcaption></figure>
+                  <figure class="cc"><div class="ad"><img src="/v6/brimble/kitchen-sm.webp" alt=""><s>brimble</s><b>The fizzy drink you can say yes to.</b></div><figcaption>For parents who want a treat they don't ration</figcaption></figure>
+                  <figure class="cc"><div class="ad"><img src="/v6/brimble/botanical-sm.webp" alt=""><s>brimble</s><b>Grown-up fizz. Nothing to hide.</b></div><figcaption>For people who read the label</figcaption></figure>
+                  <figure class="cc drafting"><div class="ad"><span></span></div><figcaption>Drafting the next route…</figcaption></figure>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </section>
-
-      <!-- 6. HOW: pinned with its title. Four steps beside one stage that changes with each step -->
-      <section class="how" id="how" aria-labelledby="how-h" data-how>
-        <div class="how__pin">
-          <div class="wrap how__head">
-            <h2 id="how-h">From agreed brief <em>to approved banners.</em></h2>
+        <div class="htags" data-tags></div>
+        <div class="haze" data-haze aria-hidden="true"></div>
+        <div class="hero-copy" data-hero-copy>
+          <p class="eyebrow">For paid social agencies</p>
+          <h1 data-enter>Every reason to buy, from one brief.</h1>
+          <p class="lede">Dazbee turns one agreed brief into distinct concepts, so your client’s budget reaches the buyers a single idea misses.</p>
+          <div class="ctas">
+            <a class="btn btn-ink" href="#pricing" data-magnet>Get founding pricing</a>
+            <a class="btn btn-glass" href="#try" data-magnet>Try it on your brief</a>
           </div>
-          <div class="wrap how__grid">
-            <ol class="steps">
-              <li class="step is-on" data-step="0">
-                <span class="step__n px">01</span>
-                <div>
-                  <h3>Add the brief your team wrote</h3>
-                  <p>Paste it in your own format. The client's logo, fonts and colours are saved once and reused.</p>
+        </div>
+        <p class="price-note" data-hint>The Agency plan is $249 a month. Founding agencies pay $99, locked for 12 months.</p>
+      </div>
+    </section>
+
+    <div class="site" data-site>
+    <!-- 2. The film: the product, start to sign-off (played in code until the real recording exists) -->
+    <section class="film" id="see" data-film aria-labelledby="film-h">
+      <div class="wrap film-grid">
+        <div class="film-left">
+          <h2 id="film-h">One brief in.<br> <em>An idea for every buyer out.</em></h2>
+          <ol class="fchap" data-fchap aria-label="Chapters">
+            <li style="--c:var(--sun)"><button type="button"><b>01</b><span>The brief</span><em>Paste the one your client already agreed.</em><i></i></button></li>
+            <li style="--c:var(--pink)"><button type="button"><b>02</b><span>Concepts</span><em>A different idea for each kind of buyer.</em><i></i></button></li>
+            <li style="--c:var(--sky)"><button type="button"><b>03</b><span>Every size</span><em>Change the headline once. Every size follows.</em><i></i></button></li>
+            <li style="--c:var(--lime)"><button type="button"><b>04</b><span>Client review</span><em>Your client signs off in the same place.</em><i></i></button></li>
+            <li style="--c:var(--tomato)"><button type="button"><b>05</b><span>Hand off</span><em>Approved work goes straight to your media buyer.</em><i></i></button></li>
+          </ol>
+        </div>
+        <div class="player">
+          <div class="player-screen" data-fscreen>
+            <video muted playsinline loop hidden></video>
+            <div class="fapp" data-fapp aria-hidden="true">
+              <div class="fa-top"><span class="app-wm">dazbee</span><span class="crumb">Brimble <i>/</i> Dry-ish January</span>
+                <span class="app-people"><b style="--c:#ff8a5c">T</b><b style="--c:#16a06a">S</b><b style="--c:#2443f0">A</b></span><span class="app-share">Share with client</span></div>
+              <div class="fa-main">
+                <!-- 0 the brief -->
+                <div class="fs fs-brief" data-base="fs-brief">
+                  <div class="fb-card">
+                    <span class="k">New brief · Brimble</span>
+                    <p class="fb-big"><span data-type="Launch Brimble Zero for Dry-ish January." data-at="0" data-to=".26"></span></p>
+                    <p class="fb-line"><span data-type="All the fizz, 3 g of sugar. For people who still want something good to hold." data-at=".2" data-to=".5"></span><i class="caret"></i></p>
+                    <div class="fb-kit">
+                      <div><span class="k">Brand kit, from brimble.co</span><div class="kit big"><i style="--c:#f2c14e"></i><i style="--c:#e85d3f"></i><i style="--c:#2f5d50"></i><i style="--c:#f6efe3"></i><i style="--c:#d61f69"></i></div></div>
+                      <div><span class="k">Moodboard</span><div class="fb-mood"><img src="/v6/brimble/picnic-sm.webp" alt=""><img src="/v6/brimble/kitchen-sm.webp" alt=""><img src="/v6/brimble/botanical-sm.webp" alt=""><img src="/v6/brimble/popart-sm.webp" alt=""></div></div>
+                    </div>
+                    <span class="f-go">Draft concepts <b>✦</b></span>
+                  </div>
                 </div>
-              </li>
-              <li class="step" data-step="1">
-                <span class="step__n px">02</span>
-                <div>
-                  <h3>Get distinct routes</h3>
-                  <p>As many as the brief needs. Each takes a different angle, built from layers your team can edit.</p>
+                <!-- 1 concepts -->
+                <div class="fs fs-cards" data-base="fs-cards">
+                  <div class="fs-h"><b>Concepts</b><span>Each written for a different buyer</span></div>
+                  <div class="fgrid">
+                    <div class="fcard"><div class="ad"><img src="/v6/brimble/swap-sm.webp" alt=""><s>brimble</s><b>All the fizz. 3 g of sugar.</b></div><span class="ftag" style="--c:#ffc21a">For cutting sugar</span></div>
+                    <div class="fcard"><div class="ad"><img src="/v6/brimble/picnic-sm.webp" alt=""><s>brimble</s><b>Pack it for the long lunch.</b></div><span class="ftag" style="--c:#c8f04a">For long lunches</span></div>
+                    <div class="fcard"><div class="ad"><img src="/v6/brimble/night-sm.webp" alt=""><s>brimble</s><b>Still in the round.</b></div><span class="ftag" style="--c:#ff8a5c">For not drinking tonight</span></div>
+                    <div class="fcard"><div class="ad"><img src="/v6/brimble/kitchen-sm.webp" alt=""><s>brimble</s><b>The fizzy drink you can say yes to.</b></div><span class="ftag" style="--c:#8fd0ff">For parents</span></div>
+                    <div class="fcard"><div class="ad"><img src="/v6/brimble/botanical-sm.webp" alt=""><s>brimble</s><b>That’s the whole label.</b></div><span class="ftag" style="--c:#9ff0c9">For label readers</span></div>
+                    <div class="fcard same"><div class="ad"><img src="/v6/brimble/popart-sm.webp" alt=""><s>brimble</s><b>Less sugar. Same fizz.</b></div><span class="ftag" style="--c:#ff9cc2">Same idea as the swap</span></div>
+                  </div>
                 </div>
-              </li>
-              <li class="step" data-step="2">
-                <span class="step__n px">03</span>
-                <div>
-                  <h3>Every Meta size at once</h3>
-                  <p>Square, portrait, story and landscape, with the text refitted. Change one and the rest follow.</p>
+                <!-- 2 every size -->
+                <div class="fs fs-sizes" data-base="fs-sizes">
+                  <div class="fs-h"><b>Still in the round</b><span>Every size, in step</span><span class="fsz-edit">Headline: <em class="a">Still in the round.</em><em class="b">Not drinking tonight?</em><i class="caret"></i></span></div>
+                  <div class="fsz">
+                    <div class="fz" style="--ar:1/1;--h:180px"><div class="ad"><img src="/v6/brimble/night-sm.webp" alt=""><s>brimble</s><b><em class="a">Still in the round.</em><em class="b">Not drinking tonight?</em></b></div><span>1:1</span></div>
+                    <div class="fz" style="--ar:4/5;--h:230px"><div class="ad"><img src="/v6/brimble/night-sm.webp" alt=""><s>brimble</s><b><em class="a">Still in the round.</em><em class="b">Not drinking tonight?</em></b></div><span>4:5</span></div>
+                    <div class="fz" style="--ar:9/16;--h:330px"><div class="ad"><img src="/v6/brimble/night-sm.webp" alt=""><s>brimble</s><b><em class="a">Still in the round.</em><em class="b">Not drinking tonight?</em></b></div><span>9:16 · video</span></div>
+                    <div class="fz" style="--ar:16/9;--h:150px"><div class="ad"><img src="/v6/brimble/night-sm.webp" alt=""><s>brimble</s><b><em class="a">Still in the round.</em><em class="b">Not drinking tonight?</em></b></div><span>16:9 · YouTube</span></div>
+                    <div class="fz" style="--ar:1.91/1;--h:124px"><div class="ad"><img src="/v6/brimble/night-sm.webp" alt=""><s>brimble</s><b><em class="a">Still in the round.</em><em class="b">Not drinking tonight?</em></b></div><span>1.91:1</span></div>
+                  </div>
                 </div>
-              </li>
-              <li class="step" data-step="3">
-                <span class="step__n px">04</span>
-                <div>
-                  <h3>Get client sign-off</h3>
-                  <p>
-                    Your client comments on the banner itself and approves. Only approved banners go into the download.
-                  </p>
+                <!-- 3 client review -->
+                <div class="fs fs-review" data-base="fs-review">
+                  <div class="fr-ad ad"><img src="/v6/brimble/kitchen.webp" alt=""><s>brimble</s><b>The fizzy drink you can say yes to.</b><span class="fr-stamp">Approved</span></div>
+                  <div class="fr-thread">
+                    <span class="k">Client review · Brimble</span>
+                    <div class="fmsg"><i style="--c:#2443f0">C</i><p><b>Client</b>Love this one. Can the can sit a little bigger?</p></div>
+                    <div class="fmsg"><i style="--c:#ff8a5c">T</i><p><b>Tanvi, design</b>Done, in every size.</p></div>
+                    <span class="f-approve"><b>✓</b><em class="a">Approve</em><em class="b">Approved · Tue 4:12 pm</em></span>
+                  </div>
                 </div>
-              </li>
+                <!-- 4 hand off -->
+                <div class="fs fs-hand" data-base="fs-hand">
+                  <div class="fs-h"><b>Approved</b><span>Ready for your media buyer</span></div>
+                  <div class="fh-rows">
+                    <div class="fh"><img src="/v6/brimble/swap-sm.webp" alt=""><span>The swap<em>every size</em></span><b><em class="a">Sending…</em><em class="b">Meta · paused draft</em></b></div>
+                    <div class="fh"><img src="/v6/brimble/picnic-sm.webp" alt=""><span>The long lunch<em>every size</em></span><b><em class="a">Sending…</em><em class="b">YouTube · paused draft</em></b></div>
+                    <div class="fh"><img src="/v6/brimble/night-sm.webp" alt=""><span>Still in the round<em>every size</em></span><b><em class="a">Sending…</em><em class="b">Meta · paused draft</em></b></div>
+                    <div class="fh"><img src="/v6/brimble/kitchen-sm.webp" alt=""><span>Say yes<em>every size</em></span><b><em class="a">Sending…</em><em class="b">Display · paused draft</em></b></div>
+                  </div>
+                  <span class="f-send">Send approved</span>
+                </div>
+              </div>
+              <i class="fcursor" data-fcursor></i>
+            </div>
+            <i class="fwipe" data-fwipe aria-hidden="true"></i>
+            <button class="fplay" type="button" data-fplay aria-label="Play the film"><i></i></button>
+          </div>
+          <div class="fbar">
+            <button class="fbtn" type="button" data-ftoggle aria-label="Play"><i></i></button>
+            <span class="fnow" data-fnow aria-live="off">The brief</span>
+            <span class="ftime" data-ftime>0:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Concepts × sizes (from Yuvaraj's sketch): sizes on top, concepts on the left, the ad in the middle -->
+    <section class="mix" id="concepts" data-mix aria-labelledby="mix-h">
+      <div class="mix-card" data-mixcard>
+        <i class="mix-grain" aria-hidden="true"></i>
+        <span class="mix-word" data-mword aria-hidden="true">Cutting sugar</span>
+        <div class="mix-grid">
+          <div class="mix-left">
+            <h2 id="mix-h">Pick a buyer. Pick a size. <em>That’s the ad.</em></h2>
+            <p class="mix-lede">Every buyer gets an idea written for them, and every idea comes in every size.</p>
+            <span class="k">Buyers</span>
+            <div class="cchips" data-cchips role="radiogroup" aria-label="Buyers"></div>
+          </div>
+          <div class="mix-right">
+            <div class="mtop">
+              <div class="schips" data-schips role="radiogroup" aria-label="Sizes"></div>
+              <button class="mpause" type="button" data-mpause aria-label="Pause the tour"><i></i></button>
+            </div>
+            <div class="mbody">
+              <div class="mstage" data-mstage>
+                <div class="madbox" data-madbox>
+                  <div class="mchrome" aria-hidden="true">
+                    <i class="ch-seg"><b></b><b></b><b></b></i>
+                    <i class="ch-spon">Sponsored</i>
+                    <i class="ch-yt"><b></b></i>
+                    <i class="ch-skip">Skip ad ›</i>
+                    <i class="ch-ad">Ad · 0:06</i>
+                    <i class="ch-choice">i ▷</i>
+                    <i class="ch-play"></i>
+                  </div>
+                </div>
+                <div class="mgate" data-mgate hidden>
+                  <button class="mgate-x" type="button" data-mgate-x aria-label="Close"><i></i></button>
+                  <h3>Draft one for your own client.</h3>
+                  <p>Sign up with your work email, bring a real brief, and get new concepts for the buyers in it.</p>
+                  <form class="mgate-f" data-mgate-f novalidate>
+                    <label class="sr" for="mgate-email">Work email</label>
+                    <input id="mgate-email" name="email" type="email" autocomplete="email" placeholder="you@agency.com" required>
+                    <button class="btn btn-ink" type="submit">Sign up to draft <span class="arr">→</span></button>
+                  </form>
+                  <p class="mgate-alt">Already have an account? <a href="#pricing">Sign in</a>. Or <a href="#try">try it on a brief first</a>.</p>
+                </div>
+              </div>
+              <aside class="mnote" data-mnote aria-live="polite"></aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Try it on your brief (brought back from v4.1 / v5.1) -->
+    <section class="try" id="try" aria-labelledby="try-h" data-try>
+      <div class="wrap">
+        <div class="try__head">
+          <h2 id="try-h">Bring a brief. <em>See where it goes.</em></h2>
+          <p>Paste the brief, or just say what you’re selling. You’ll see different routes with your brand on them, in every size. No email needed to look.</p>
+        </div>
+
+        <div class="studio" data-studio>
+          <div class="studio__bar">
+            <span class="studio__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="studio__crumb"><span class="app-wm">dazbee</span> New brief</span>
+            <ol class="stepper" aria-label="Steps">
+              <li class="is-on" data-dot="brief">Brief</li><li data-dot="ideas">Angles</li><li data-dot="make">Concepts</li>
             </ol>
-            <div class="stage" data-stage aria-hidden="true">
-              <div class="stage__brief" data-st-brief>
-                <p class="core__label px">Brief</p>
-                <p class="stage__title">Brimble, Dry-ish January</p>
-                <div class="stage__field">
-                  <span>Proposition</span>
-                  <p data-type-line="All the fizz, 3 g of sugar"></p>
-                </div>
-                <div class="stage__field">
-                  <span>Audience</span>
-                  <p data-type-line="30 to 45, cutting back on sugar"></p>
-                </div>
-                <div class="stage__kit">
-                  <i style="--c: #fff6ea"></i><i style="--c: #ff6b57"></i><i style="--c: #f6c93b"></i
-                  ><i style="--c: #9fdcc4"></i><span>Brand kit</span>
+          </div>
+          <div class="studio__body">
+            <form class="step-pane is-on" data-pane-try="brief" novalidate>
+              <div class="seg" role="radiogroup" aria-label="How do you want to start?">
+                <label class="seg__opt"><input type="radio" name="mode" value="brief" checked><span>I have a brief</span></label>
+                <label class="seg__opt"><input type="radio" name="mode" value="prompt"><span>I'll write a prompt</span></label>
+              </div>
+              <div class="try__fields" data-mode="brief">
+                <label class="f"><span>Paste the brief</span><textarea name="brief" rows="5" placeholder="Brand, product, proposition, audience, must-haves. Your own format is fine."></textarea></label>
+              </div>
+              <div class="try__fields" data-mode="prompt" hidden>
+                <label class="f"><span>What are you selling?</span><input name="what" placeholder="A gentle oat cleanser for sensitive skin"></label>
+                <label class="f"><span>Who is it for?</span><input name="who" placeholder="Women 25 to 40 who have tried three cleansers this year"></label>
+              </div>
+              <div class="try__row">
+                <label class="f f--brand"><span>Brand name <em class="muted">(optional)</em></span><input name="brand" placeholder="Your client's brand" autocomplete="off"></label>
+                <fieldset class="cats"><legend>Closest category</legend><div class="cats__list" data-cats></div></fieldset>
+              </div>
+              <p class="f__err" data-err-brief hidden>Add a few words about the product first, or use a sample.</p>
+              <div class="try__foot">
+                <button class="btn btn-quiet" type="button" data-sample>Use a sample brief</button>
+                <button class="btn btn-ink" type="submit" data-magnet>Show me the angles <span class="arr">→</span></button>
+              </div>
+            </form>
+
+            <div class="step-pane" data-pane-try="ideas" hidden>
+              <div class="pane-head">
+                <h3 class="pane-title">Angles on <span data-brand-name>your brief</span></h3>
+                <button class="btn btn-bold" type="button" data-gen-all data-magnet>Make them all <span class="spark" aria-hidden="true"></span></button>
+              </div>
+              <ol class="ideas" data-ideas></ol>
+            </div>
+
+            <div class="step-pane" data-pane-try="make" hidden>
+              <div class="pane-head">
+                <div><h3 class="pane-title" data-make-title>Making your concepts</h3>
+                <p class="make__status" role="status" data-make-status></p></div>
+                <div class="szpick" role="group" aria-label="Size" data-szpick>
+                  <button type="button" data-size-btn="k-11" aria-pressed="false">1:1</button><button type="button" class="is-on" data-size-btn="k-45" aria-pressed="true">4:5</button><button type="button" data-size-btn="k-916" aria-pressed="false">9:16</button><button type="button" data-size-btn="k-169" aria-pressed="false">16:9</button><button type="button" data-size-btn="k-191" aria-pressed="false">1.91:1</button>
                 </div>
               </div>
-              <div class="stage__routes" data-st-routes></div>
-              <div class="stage__sizes" data-st-sizes></div>
-              <div class="stage__review" data-st-review>
-                <div class="stage__link">
-                  <span class="app__logo">d</span>Brimble · comparison<span class="stage__copy">In review</span>
+              <div class="concepts" data-concepts></div>
+              <div class="make__foot" data-make-foot hidden>
+                <p class="muted t-small">A preview from ready-made examples in your category. In Dazbee, each route is built from your own brief, in layers your team can edit.</p>
+                <div class="try__foot">
+                  <button class="btn btn-quiet" type="button" data-restart>Start over</button>
+                  <a class="btn btn-bold" href="#pricing" data-editable data-magnet>Make it editable <span class="arr">→</span></a>
                 </div>
               </div>
-              <div class="stage__bar"><i></i><i></i><i></i><i></i></div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 9. ABOUT: a founder note -->
-      <section class="about" id="about" aria-labelledby="about-h">
-        <div class="wrap about__grid">
-          <div class="about__card about__card--text" data-arrive>
-            <h2 id="about-h">Built with agencies, <em>one pilot at a time.</em></h2>
-            <p>
-              Dazbee is a small product team. We start from your brief, not ours, and we build what pilot agencies ask
-              for first.
-            </p>
-            <ul class="about__facts">
-              <li><b>Your brief leads</b><span>Your planners keep the idea. Dazbee builds from it.</span></li>
-              <li><b>Made for Meta</b><span>Every route in the four placements you buy.</span></li>
-              <li><b>Free while we learn</b><span>Five agencies, live briefs, honest feedback.</span></li>
-            </ul>
-          </div>
-          <figure class="about__card about__founder" data-arrive>
-            <div class="about__photo" aria-hidden="true"><span class="px">Your photo</span></div>
-            <blockquote class="about__note">
-              <p class="about__slot">
-                Founder note goes here: who you are, why you're building Dazbee, and the paid social teams you've built
-                it alongside. Three lines, first person.
-              </p>
-              <figcaption><b>Your name</b> · Founder</figcaption>
-            </blockquote>
-          </figure>
-        </div>
-      </section>
-
-      <!-- 10. PILOT -->
-      <section class="section pilot" id="pilot" aria-labelledby="pilot-h">
-        <div class="wrap split">
-          <div class="split__copy" data-arrive>
-            <h2 id="pilot-h">Free pilot <em>for five agencies.</em></h2>
-            <p>
-              Bring next week's brief. We set up your client's brand with you, run the brief through Dazbee together,
-              and build what your team needs next.
-            </p>
-            <div class="slots" role="img" aria-label="5 pilot places, all open">
-              <span class="px">1</span><span class="px">2</span><span class="px">3</span><span class="px">4</span
-              ><span class="px">5</span>
-            </div>
-            <p class="t-small muted">We reply within two working days.</p>
-          </div>
-          <form
-            class="form split__visual"
-            action="mailto:dazbee.ai@gmail.com"
-            method="post"
-            enctype="text/plain"
-            novalidate
-            data-form
-          >
-            <p class="form__from">Your brief and the routes you made come along with this.</p>
-            <div class="field-row">
-              <div class="f">
-                <label for="f-name">Your name</label
-                ><input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-e" />
-                <p class="f__err" id="f-name-e" hidden>Write your name.</p>
-              </div>
-              <div class="f">
-                <label for="f-agency">Agency or brand</label
-                ><input
-                  id="f-agency"
-                  name="agency"
-                  autocomplete="organization"
-                  required
-                  aria-describedby="f-agency-e"
-                />
-                <p class="f__err" id="f-agency-e" hidden>Write your agency's or brand's name.</p>
-              </div>
-            </div>
-            <div class="f">
-              <label for="f-email">Work email</label
-              ><input
-                id="f-email"
-                name="email"
-                type="email"
-                autocomplete="email"
-                inputmode="email"
-                required
-                aria-describedby="f-email-e"
-              />
-              <p class="f__err" id="f-email-e" hidden>Write an email address with an @, like name@agency.com.</p>
-            </div>
-            <div class="f">
-              <label for="f-count">New concepts a typical client needs each month</label
-              ><input
-                id="f-count"
-                name="concepts"
-                inputmode="numeric"
-                autocomplete="off"
-                aria-describedby="f-count-e"
-              />
-              <p class="f__err" id="f-count-e" hidden>Write a number, like 12.</p>
-            </div>
-            <button class="btn btn--ink btn--block" type="submit">
-              Join the pilot<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true">
-                <path d="M1 6h8M5 2.5 8.5 6 5 9.5" />
-              </svg>
-            </button>
-            <p class="form__status" role="status" data-status></p>
-          </form>
-        </div>
-      </section>
-
-      <!-- 11. FAQ: answers open -->
-      <section class="section faq-sec" id="faq" aria-labelledby="faq-h">
-        <div class="wrap">
-          <div class="head">
-            <h2 id="faq-h">Questions <em>teams ask.</em></h2>
-          </div>
-          <div class="faq" data-arrive>
-            <div class="faq__item">
-              <h3>Does Dazbee write the strategy?</h3>
-              <p>No. Your planners' brief and idea lead. Dazbee builds routes from them and keeps each one on brief.</p>
-            </div>
-            <div class="faq__item">
-              <h3>What counts as a distinct route?</h3>
-              <p>
-                A different angle on the proposition, such as proof, routine or ingredient. Not the same layout in new
-                colours.
-              </p>
-            </div>
-            <div class="faq__item">
-              <h3>How many routes can we make?</h3>
-              <p>As many as the brief calls for. Each one is a different angle, not a recolour of the last.</p>
-            </div>
-            <div class="faq__item">
-              <h3>Which sizes come out?</h3>
-              <p>Square 1:1, portrait 4:5, story 9:16 and landscape 1.91:1, the four Meta placements.</p>
-            </div>
-            <div class="faq__item">
-              <h3>Can we change everything?</h3>
-              <p>Yes. Every banner is built from layers: headline, images, logo, colours and button.</p>
-            </div>
-            <div class="faq__item">
-              <h3>What does the pilot cost?</h3>
-              <p>Nothing. We want five agencies using it on live briefs and telling us what to fix.</p>
-            </div>
-            <div class="faq__item">
-              <h3>We're a brand, not an agency. Can we try it?</h3>
-              <p>
-                Yes. The try-out works for anyone with a brief, and the pilot has room for in-house teams that run their
-                own Meta ads.
-              </p>
-            </div>
-            <div class="faq__item">
-              <h3>Does it publish to Meta?</h3>
-              <p>Not yet. You download the approved banners and upload them the way you do today.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- CLOSE: back in the valley, the same sky as the top of the page, with the offer in it -->
-    <footer class="closing" id="contact" aria-labelledby="close-h">
-      <div class="closing__scene">
-        <img
-          class="closing__bg"
-          src="/images/valley-2000.webp"
-          srcset="/images/valley-1200.webp 1200w, /images/valley-2000.webp 2000w"
-          sizes="100vw"
-          alt=""
-          loading="lazy"
-          width="2000"
-          height="1119"
-        />
-        <div class="wrap closing__inner" data-arrive>
-          <h2 id="close-h">Bring us next week's brief.</h2>
-          <p>Free for the first five agencies. We set up your client's brand with you and run the brief together.</p>
-          <div class="btn-row">
-            <a class="btn btn--ink" href="#pilot"
-              >Join the pilot<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true">
-                <path d="M1 6h8M5 2.5 8.5 6 5 9.5" /></svg></a
-            ><a class="btn btn--glass" href="mailto:dazbee.ai@gmail.com">dazbee.ai@gmail.com</a>
           </div>
         </div>
       </div>
-      <div class="wrap closing__links">
-        <a class="logo" href="#top"
-          ><span class="logo__mark" aria-hidden="true"><i></i><i></i><i></i></span>dazbee</a
-        >
-        <nav aria-label="Footer">
-          <a href="#city">Product</a><a href="#how">How it works</a><a href="#try">Try it</a><a href="#about">About</a
-          ><a href="#faq">Questions</a>
-        </nav>
-        <span class="legal"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · © 2026 Dazbee</span>
+    </section>
+
+    <!-- 5. How it works: brief to sign-off -->
+    <section class="product" id="how" data-product>
+      <div class="wrap product-in">
+        <div class="product-copy">
+          <h2>From brief to sign-off, <em>in one place.</em></h2>
+          <ol class="acc" data-acc>
+            <li class="on"><button type="button" aria-expanded="true"><span>Bring the brief</span><i class="bar"><i></i></i></button>
+              <p>Paste the brief you’ve already agreed with the client. Dazbee builds the client’s brand kit from their website and follows their moodboard, so every route looks like the brand.</p></li>
+            <li><button type="button" aria-expanded="false"><span>Get concepts</span><i class="bar"><i></i></i></button>
+              <p>Dazbee drafts distinct routes, and each one names the reason to buy it’s written for. Keep the strong ones and drop the rest. It flags when two routes are really the same idea.</p></li>
+            <li><button type="button" aria-expanded="false"><span>Edit the real thing</span><i class="bar"><i></i></i></button>
+              <p>Every concept opens as layers, not a flat picture. Change the headline, swap the shot or move the logo.</p></li>
+            <li><button type="button" aria-expanded="false"><span>Every size, in step</span><i class="bar"><i></i></i></button>
+              <p>Each concept sits on one page in every size and placement. Fix the copy once and it changes everywhere. Every route also comes as a short video for Reels, Stories, Shorts and YouTube.</p></li>
+            <li><button type="button" aria-expanded="false"><span>Client review</span><i class="bar"><i></i></i></button>
+              <p>Clients see the work in Reviewer mode, where they can look at everything and break nothing. They approve or ask for changes, and every sign-off stays on record.</p></li>
+            <li><button type="button" aria-expanded="false"><span>Hand off</span><i class="bar"><i></i></i></button>
+              <p>Send approved ads to Meta, Google and YouTube as paused drafts, ready for your media buyer to switch on. Or download every size in one zip.</p></li>
+          </ol>
+        </div>
+        <div class="panel-frame" data-panels>
+          <div class="pn on">
+            <div class="pn-card brief-card">
+              <div class="k">Brief · Brimble · Dry-ish January</div>
+              <p>All the fizz, 3 g of sugar. Launch Brimble Zero to people who still want something good to hold in January.</p>
+              <div class="pn-row"><span class="tag">Budget across Meta, YouTube, display</span><span class="tag">Starts 6 Jan</span></div>
+            </div>
+            <div class="pn-pair">
+              <div class="pn-card"><div class="k">Brand kit, from brimble.co</div><div class="kit big"><i style="--c:#f2c14e"></i><i style="--c:#e85d3f"></i><i style="--c:#2f5d50"></i><i style="--c:#f6efe3"></i></div><div class="kit-type">Aa <span>Brimble Sans</span></div></div>
+              <div class="pn-card"><div class="k">Moodboard</div><div class="mood big"><img src="/v6/brimble/picnic-sm.webp" alt=""><img src="/v6/brimble/kitchen-sm.webp" alt=""><img src="/v6/brimble/botanical-sm.webp" alt=""><img src="/v6/brimble/swap-sm.webp" alt=""></div><div class="pn-row"><span class="tag">sunlit</span><span class="tag">real tables</span><span class="tag">no stock smiles</span></div></div>
+            </div>
+          </div>
+          <div class="pn">
+            <div class="pn-concepts">
+              <figure><div class="ad"><img src="/v6/brimble/swap-sm.webp" alt=""><s>brimble</s><b>All the fizz. 3 g of sugar.</b></div><figcaption><b>The swap</b>For people cutting sugar who still want the fizz</figcaption></figure>
+              <figure><div class="ad"><img src="/v6/brimble/picnic-sm.webp" alt=""><s>brimble</s><b>Pack it for the long lunch.</b></div><figcaption><b>The long lunch</b>For people who buy for the plan, not the drink</figcaption></figure>
+              <figure><div class="ad"><img src="/v6/brimble/night-sm.webp" alt=""><s>brimble</s><b>Not drinking tonight. Still in the round.</b></div><figcaption><b>Still in the round</b>For people who want something good to hold at the bar</figcaption></figure>
+              <figure class="same"><div class="ad"><img src="/v6/brimble/popart-sm.webp" alt=""><s>brimble</s><b>Less sugar. Same fizz.</b></div><figcaption><b>Same idea as The swap</b>Dazbee flagged it. Drop it or push it further.</figcaption></figure>
+            </div>
+          </div>
+          <div class="pn">
+            <div class="pn-edit">
+              <div class="ad ad-big"><img src="/v6/brimble/picnic.webp" alt=""><s>brimble</s><b class="sel">Pack it for the long lunch.</b></div>
+              <div class="layers">
+                <div class="k">Layers</div>
+                <div class="ly on"><i>T</i>Headline</div><div class="ly"><i>T</i>Brand name</div><div class="ly"><i>▢</i>Shot: picnic</div><div class="ly"><i>◐</i>Background</div>
+                <div class="k">Headline</div>
+                <div class="field">Pack it for the long lunch.<span class="caret"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="pn">
+            <div class="pn-sizes">
+              <div class="sz" style="--ar:1/1"><div class="ad"><img src="/v6/brimble/night-sm.webp" alt=""><s>brimble</s><b>Still in the round.</b></div><span>1:1</span></div>
+              <div class="sz" style="--ar:4/5"><div class="ad"><img src="/v6/brimble/night-sm.webp" alt=""><s>brimble</s><b>Still in the round.</b></div><span>4:5</span></div>
+              <div class="sz" style="--ar:9/16"><div class="ad"><img src="/v6/brimble/night-sm.webp" alt=""><s>brimble</s><b>Still in the round.</b></div><span>9:16 · video</span></div>
+              <div class="sz wide" style="--ar:1.91/1"><div class="ad"><img src="/v6/brimble/night-sm.webp" alt=""><s>brimble</s><b>Still in the round.</b></div><span>1.91:1</span></div>
+              <div class="sz wide" style="--ar:16/9"><div class="ad"><img src="/v6/brimble/night-sm.webp" alt=""><s>brimble</s><b>Still in the round.</b></div><span>16:9 · YouTube</span></div>
+            </div>
+          </div>
+          <div class="pn">
+            <div class="pn-review">
+              <div class="ad ad-big"><img src="/v6/brimble/kitchen.webp" alt=""><s>brimble</s><b>The fizzy drink you can say yes to.</b></div>
+              <div class="thread">
+                <div class="msg"><i style="--c:#2443f0">C</i><p><b>Client</b>Love this one. Can the can sit a little bigger?</p></div>
+                <div class="msg"><i style="--c:#ff8a5c">T</i><p><b>Tanvi, design</b>Done, in every size.</p></div>
+                <div class="approved"><span>✓</span>Approved by the client · Tue 4:12 pm</div>
+              </div>
+            </div>
+          </div>
+          <div class="pn">
+            <div class="pn-hand">
+              <div class="k">Approved · ready to go</div>
+              <div class="row"><img src="/v6/brimble/swap-sm.webp" alt=""><span>The swap<em>every size</em></span><b>Meta · paused draft</b></div>
+              <div class="row"><img src="/v6/brimble/picnic-sm.webp" alt=""><span>The long lunch<em>every size</em></span><b>YouTube · paused draft</b></div>
+              <div class="row"><img src="/v6/brimble/night-sm.webp" alt=""><span>Still in the round<em>every size</em></span><b>Meta · paused draft</b></div>
+              <div class="row"><img src="/v6/brimble/kitchen-sm.webp" alt=""><span>Say yes<em>every size</em></span><b>Display · paused draft</b></div>
+              <div class="zip">Download every size · one zip</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. The loop -->
+    <section class="loop">
+      <div class="wrap loop-in">
+        <div class="sec-head">
+          <h2>Every round of concepts <em>gets smarter.</em></h2>
+          <p>Dazbee sees which routes won, says why in plain words, and leans the next round toward what worked. Your clients see the reasoning behind every number.</p>
+        </div>
+        <div class="rounds">
+          <div class="round">
+            <span class="k">Round 1</span>
+            <div class="r-row">
+              <div class="r-ad"><img src="/v6/brimble/swap-sm.webp" alt=""></div>
+              <div class="r-ad win"><img src="/v6/brimble/picnic-sm.webp" alt=""><em>Won</em></div>
+              <div class="r-ad"><img src="/v6/brimble/night-sm.webp" alt=""></div>
+              <div class="r-ad"><img src="/v6/brimble/kitchen-sm.webp" alt=""></div>
+            </div>
+          </div>
+          <div class="why"><span>Why it won</span>People bought Brimble for the occasion. The long-lunch route made the plan the hero.</div>
+          <div class="round">
+            <span class="k">Round 2 leans toward the plan</span>
+            <div class="r-row">
+              <div class="r-ad"><img src="/v6/brimble/picnic-sm.webp" alt="" style="object-position:20% 50%"></div>
+              <div class="r-ad"><img src="/v6/brimble/botanical-sm.webp" alt=""></div>
+              <div class="r-ad"><img src="/v6/brimble/kitchen-sm.webp" alt="" style="object-position:80% 50%"></div>
+              <div class="r-ad next"><span>Next route</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Built for agencies -->
+    <section class="agencies" id="agencies">
+      <div class="wrap">
+        <div class="sec-head"><h2>Made for agencies <em>with many clients.</em></h2></div>
+        <div class="feats">
+          <div class="feat" style="--t:#ffc21a"><svg class="ico ico-brand" viewBox="0 0 56 48" aria-hidden="true"><circle class="a" cx="15" cy="24" r="12"/><circle class="b" cx="28" cy="24" r="12"/><circle class="c" cx="41" cy="24" r="12"/></svg><h3>Every client is a brand</h3><p>Each client gets their own brand kit, with colours, fonts and logos, kept apart from the rest.</p></div>
+          <div class="feat" style="--t:#7ee0b8"><svg class="ico ico-team" viewBox="0 0 56 48" aria-hidden="true"><circle class="a" cx="12" cy="15" r="10"/><circle class="b" cx="28" cy="30" r="10"/><circle class="c" cx="44" cy="15" r="10"/></svg><h3>Your whole team, at once</h3><p>Several people can work in one design live, and see each other’s changes as they happen.</p></div>
+          <div class="feat" style="--t:#ff9cc2"><svg class="ico ico-roles" viewBox="0 0 56 48" aria-hidden="true"><rect class="a" x="3" y="6" width="50" height="9" rx="4.5"/><rect class="b" x="3" y="20" width="34" height="9" rx="4.5"/><rect class="c" x="3" y="34" width="20" height="9" rx="4.5"/></svg><h3>Your team, your way</h3><p>Decide who makes, who edits and who signs off, client by client.</p></div>
+          <div class="feat" style="--t:#8fd0ff"><svg class="ico ico-ver" viewBox="0 0 56 48" aria-hidden="true"><rect class="a" x="3" y="3" width="32" height="27" rx="6"/><rect class="b" x="11" y="10" width="32" height="27" rx="6"/><rect class="c" x="19" y="17" width="32" height="27" rx="6"/></svg><h3>Versions and variants</h3><p>Save a version before the client call. Swap the product, message or language across a whole set at once.</p></div>
+        </div>
+        <p class="pull">The slowest part of the brief is now <em>waiting for your client to say yes.</em></p>
+      </div>
+    </section>
+
+    <!-- 8. Pricing -->
+    <section class="pricing" id="pricing">
+      <div class="wrap pricing-in">
+        <div class="price-card">
+          <p class="k">Founding agencies</p>
+          <h2><span class="count" data-count data-from="249" data-to="99">$99</span> a month, locked for 12 months.</h2>
+          <p class="was">The Agency plan is $249 a month. The people reviewing your work never need a seat.</p>
+          <div class="terms">
+            <div><span class="k">You get</span><p>Concept drafting before anyone else, setup with your team, and a direct line to the founders.</p></div>
+            <div><span class="k">We ask</span><p>Real briefs, and 30 minutes of honest feedback every two weeks.</p></div>
+          </div>
+        </div>
+        <form class="apply" data-form novalidate>
+          <p class="from-try" data-from-try></p>
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Agency<input name="agency" autocomplete="organization" required></label>
+          <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+          <label>How many clients do you run ads for?<input name="clients" inputmode="numeric"></label>
+          <button class="btn btn-ink" type="submit" data-magnet>Get founding pricing</button>
+          <p class="form-note" data-form-note aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section class="faq">
+      <div class="wrap faq-in">
+        <h2>Questions</h2>
+        <div class="qs">
+          <details><summary>Will this replace our designers?</summary><p>No. It drafts and it resizes. Your team picks the idea, edits the layers and owns the final file.</p></details>
+          <details><summary>Isn’t this just resizing?</summary><p>Resizing is the easy part. The point is different ideas from one brief, each for its own reason to buy.</p></details>
+          <details><summary>Do we need a new brief format?</summary><p>No. Paste the one you already use.</p></details>
+          <details><summary>Where do the concepts come from?</summary><p>Your brief and the client’s brand kit. We don’t copy other brands’ ads.</p></details>
+          <details><summary>Can it send ads to the ad platforms?</summary><p>Yes. Approved ads go to Meta, Google and YouTube as paused drafts, so your media buyer decides what goes live.</p></details>
+          <details><summary>Can clients look without changing anything?</summary><p>Yes. That’s what Reviewer mode is for.</p></details>
+          <details><summary>What does it cost?</summary><p>Plans go by how many clients you run. The Agency plan is $249 a month, and founding agencies pay $99 a month for their first 12 months.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Closing: the tree again -->
+    <section class="closing">
+      <div class="closing-img" aria-hidden="true"><img data-closing-img alt=""></div>
+      <div class="wrap closing-in">
+        <p class="eyebrow">There’s a tree that grows 40 kinds of fruit.</p>
+        <h2>Your next brief has more buyers in it <em>than one idea can reach.</em></h2>
+        <a class="btn btn-ink" href="#pricing" data-magnet>Get founding pricing</a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <span class="wm">dazbee</span>
+        <nav aria-label="Footer"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+        <span class="small">Brimble is a made-up brand used to show the product.</span>
       </div>
     </footer>
-
-    <script type="module" src="/src/main.js"></script>
-  </body>
+    </div>
+  </main>
+</body>
 </html>

@@ -1,0 +1,174 @@
+/* Dazbee v6.2 (2026-11-29): one content width, flat grounds, no reveals on scroll.
+   The concepts × sizes section is the page's one textured place: grain, a halftone corner and the buyer's
+   name printed huge behind it, like a poster. Everything else stays flat colour with hard edges. */
+
+/* one content edge for the nav and every section */
+.wrap{max-width:1360px}
+.nav-in{max-width:1360px}
+.film .wrap{max-width:1360px}
+
+/* one size per heading level */
+.site h2{font-size:clamp(36px,4.2vw,60px);line-height:.98;letter-spacing:-.045em}
+.price-card h2{font-size:clamp(36px,4.2vw,60px)}
+
+/* ---------- concepts × sizes, printed ---------- */
+.mix{padding:0}
+.mix-card{max-width:none;border-radius:0;padding:clamp(72px,10vh,110px) max(var(--gutter),calc((100% - 1360px) / 2 + var(--gutter)))}
+/* grain: one tile, made once, under everything */
+.mix-grain{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09  0 0 0 0 .09  0 0 0 0 .1  1.6 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/240px 240px}
+/* a halftone corner, drawn once on a canvas (studio.js) */
+.mix-grain::after{content:"";position:absolute;right:-6%;top:-14%;width:min(980px,72%);aspect-ratio:1;background:var(--halftone) center/100% no-repeat;opacity:.9}
+/* the buyer's name, printed huge behind the ad */
+.mix-word{position:absolute;left:max(var(--gutter),calc((100% - 1360px) / 2 + var(--gutter)));bottom:-.2em;z-index:-1;pointer-events:none;white-space:nowrap;
+  font:800 clamp(110px,14vw,230px)/.9 var(--sans);letter-spacing:-.065em;color:rgba(22,23,27,.075)}
+.mix-word.in{animation:wordin .9s var(--spring2) both}
+@keyframes wordin{from{opacity:0;transform:translateY(22%)}}
+.mix h2{font-size:clamp(36px,4.2vw,60px);margin-bottom:14px}
+.mix h2 em{background:none;color:var(--ink);font-style:italic;text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.1em;text-decoration-color:#fff}
+.mix-lede{opacity:1;margin-bottom:24px}
+.mix-grid{grid-template-columns:minmax(300px,370px) minmax(0,1fr)}
+
+/* chips like keys: an ink edge, a step down when pressed */
+.cchip,.schip{background:#fffdf7;box-shadow:inset 0 0 0 2px var(--ink),0 3px 0 var(--ink);transition:transform .18s var(--ease),box-shadow .18s var(--ease),background-color .2s,color .2s}
+.cchips{gap:9px 8px;padding-bottom:3px}
+.cchip:hover,.schip:hover{background:#fff;transform:translateY(-2px);box-shadow:inset 0 0 0 2px var(--ink),0 5px 0 var(--ink)}
+.cchip:active,.schip:active,.cchip.pressed,.schip.pressed{animation:none;transform:translateY(3px);box-shadow:inset 0 0 0 2px var(--ink),0 0 0 var(--ink)}
+.cchip.on,.schip.on{background:var(--ink);color:#fff;transform:translateY(2px);box-shadow:inset 0 0 0 2px var(--ink),0 1px 0 var(--ink)}
+.cchip>i{box-shadow:0 0 0 2px var(--ink)}
+.cchip.on>i{box-shadow:0 0 0 2px #fff}
+.cchip-more{background:transparent;box-shadow:none;outline:2px dashed var(--ink);outline-offset:-2px}
+.cchip-more:hover{background:rgba(255,255,255,.6);box-shadow:none}
+.cchip-more>i{background:var(--tomato);box-shadow:0 0 0 2px var(--ink)}
+.cchip-more.on{outline-color:var(--ink);background:var(--ink);color:#fff;box-shadow:none}
+.mix-card.auto .cchip.on::after{background:var(--tone)}
+
+.mtop{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.mtop .schips{margin:0;flex:1;padding:2px 2px 5px}
+.schip{height:40px}
+.mpause{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fffdf7;box-shadow:inset 0 0 0 2px var(--ink),0 3px 0 var(--ink);transition:transform .18s var(--ease)}
+.mpause i{width:11px;height:12px;background:linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px,var(--ink) 7px)}
+.mpause:hover{transform:translateY(-2px)}.mpause:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.mpause[hidden]{display:none}
+
+.mbody{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:clamp(18px,2.4vw,34px);align-items:center}
+.mstage{height:clamp(400px,calc(100vh - 290px),620px);padding:0;perspective:none}
+.madbox{box-shadow:0 0 0 2.5px var(--ink),12px 12px 0 var(--ink)}
+.madbox[data-place="display"]{border-radius:8px}
+
+/* the note pinned beside the ad */
+.mnote{position:relative;align-self:center;display:grid;gap:6px;padding:28px 20px 18px;background:#fffdf7;color:var(--ink);border-radius:3px;rotate:var(--tilt,-1.5deg);
+  box-shadow:0 1px 0 rgba(22,23,27,.08),0 22px 30px -20px rgba(22,23,27,.55);transition:opacity .35s,rotate .5s var(--spring)}
+.mnote h3{font:800 26px/1.02 var(--sans);letter-spacing:-.04em;margin:0 0 8px}
+.mnote .k{color:var(--muted);margin-top:4px}
+.mnote p{font-size:15.5px;line-height:1.38;margin:0}
+.n-size{margin-top:12px;padding-top:12px;border-top:1.5px dashed var(--line-2);font:400 12.5px/1.3 var(--mono);color:var(--ink-2)}
+.n-size b{font-weight:600;color:var(--ink)}.n-size span{color:var(--muted)}
+.n-tape{position:absolute;left:50%;top:-13px;width:92px;height:26px;translate:-50% 0;rotate:-5deg;background:rgba(255,255,255,.62);box-shadow:0 1px 2px rgba(22,23,27,.12);
+  clip-path:polygon(3% 0,97% 4%,100% 22%,96% 45%,100% 70%,97% 100%,4% 96%,0 76%,4% 52%,0 28%)}
+.mnote.in{animation:slap .55s var(--spring) both}
+@keyframes slap{from{opacity:0;transform:translateY(-16px) scale(1.06) rotate(5deg)}}
+.mnote.away{opacity:0;pointer-events:none}
+
+/* Draft another: a blank ad for their own client, and a sign-up */
+.x-ghost{--bg:#fffdf7;--fg:#16171b;background:var(--bg)}
+.x-ghost .x-brand{color:var(--muted)}
+.x-ghost .x-head{display:grid;gap:2.6cqmin}
+.x-ghost .x-head i{display:block;height:7cqmin;border-radius:1.5cqmin;background:rgba(22,23,27,.09);animation:ghost 1.6s ease-in-out infinite}
+.x-ghost .x-head i:nth-child(2){width:78%;animation-delay:.15s}.x-ghost .x-head i:nth-child(3){width:52%;animation-delay:.3s}
+@keyframes ghost{50%{background:rgba(22,23,27,.17)}}
+.x-ghost .x-cta{background:transparent;color:var(--ink);outline:.5cqmin dashed var(--ink);outline-offset:-.5cqmin}
+.mstage.gated .madbox{box-shadow:0 0 0 2.5px var(--ink),12px 12px 0 var(--tomato)}
+.mgate{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:12;width:min(430px,94%);display:grid;gap:12px;padding:26px 24px 20px;background:#fff;color:var(--ink);border-radius:22px;
+  box-shadow:0 0 0 2.5px var(--ink),10px 10px 0 var(--ink);animation:pop .5s var(--spring) both}
+.mgate[hidden]{display:none}
+.mgate h3{font:800 28px/1.02 var(--sans);letter-spacing:-.04em;padding-right:40px}
+.mgate p{font-size:15.5px;line-height:1.42;color:var(--ink-2);margin:0}
+.mgate-f{display:grid;gap:8px;margin-top:4px}
+.mgate-f input{height:50px;padding:0 16px;border:0;border-radius:12px;background:var(--paper);font:500 16px var(--sans);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line-2);outline:0;transition:box-shadow .2s}
+.mgate-f input:focus{box-shadow:inset 0 0 0 2px var(--ink)}
+.mgate-f input[aria-invalid="true"]{box-shadow:inset 0 0 0 2px var(--tomato)}
+.mgate-f .btn{width:100%;height:50px}
+.mgate-alt{font-size:14px!important}
+.mgate-alt a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.mgate-x{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:background-color .2s}
+.mgate-x:hover{background:var(--paper-2)}.mgate-x:focus-visible{outline:2px solid var(--ink)}
+.mgate-x i{position:relative;width:16px;height:16px}
+.mgate-x i::before,.mgate-x i::after{content:"";position:absolute;left:50%;top:0;width:2.5px;height:100%;margin-left:-1.25px;border-radius:2px;background:var(--ink);rotate:45deg}
+.mgate-x i::after{rotate:-45deg}
+.mgate.shake{animation:shake .45s}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- everything else ---------- */
+.fplay:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.acc .bar{display:none}
+.loop .sec-head p,.loop .eyebrow,.loop .k{color:#fff}
+.pricing .k,.pricing .was,.terms p{color:var(--ink)}
+.price-card .was{color:var(--ink)}
+.hero.ink-light .btn-glass{background:rgba(12,16,14,.55);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+
+/* ---------- tablet and phone ---------- */
+@media (max-width:1100px){
+  .mbody{grid-template-columns:minmax(0,1fr)}
+  .mnote{rotate:0deg;max-width:none}
+  .cchips{padding:3px 2px 8px}
+}
+@media (max-width:600px){
+  .mix-card{padding:56px var(--gutter) 64px}
+  .mix-word{font-size:120px}
+  .mstage{height:min(64vh,500px)}
+  .madbox{box-shadow:0 0 0 2px var(--ink),7px 7px 0 var(--ink)}
+  .mgate{padding:22px 18px 16px}
+  .mgate h3{font-size:23px}
+}
+
+/* size chips fit one row */
+.mix-grid{grid-template-columns:minmax(290px,340px) minmax(0,1fr)}
+.mtop .schips{gap:6px}
+.schip{padding:0 10px 0 8px;font-size:12px;gap:6px}
+.mix-word{bottom:-.1em}
+
+/* ---------- try it, on ink: the studio is the only light thing in the room ---------- */
+.try{background:var(--ink);color:#fff}
+.try::before{display:none}
+.try__head p:not(.eyebrow){color:rgba(255,255,255,.86);opacity:1}
+.try__head h2{color:#fff}
+.try h2 em{background:none;color:var(--sun)}
+.studio{box-shadow:0 0 0 2.5px var(--ink),14px 14px 0 var(--sun)}
+.try .studio a,.try .studio{color:var(--ink)}
+
+/* ---------- how it works: the panel sits on its step's colour, hard-edged like the rest ---------- */
+.panel-frame{box-shadow:0 0 0 2.5px var(--ink),12px 12px 0 var(--ink)}
+.acc li.on .n{color:var(--ink)}
+.acc li.on button{position:relative}
+.acc li.on button::before{content:"";position:absolute;left:-16px;top:23px;width:8px;height:8px;border-radius:50%;background:var(--tomato)}
+
+/* ---------- the loop: the next route is being drafted ---------- */
+.r-ad.next{background:transparent;animation:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7);outline:0;display:grid;place-items:center}
+.r-ad.next span{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.r-ad.next span::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:dots 1.4s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+
+/* ---------- agencies: a statement, not a quote ---------- */
+.pull{margin-top:clamp(50px,8vh,80px)}
+
+.foot{padding-top:44px}
+
+/* film: room for the headline in three lines */
+.film-grid{grid-template-columns:minmax(320px,440px) minmax(0,1fr)}
+/* buyer chips: one line each */
+.mix-grid{grid-template-columns:minmax(300px,360px) minmax(0,1fr)}
+.cchip{padding:8px 10px;gap:8px;font-size:13.5px}
+@media (max-width:1100px){.film-grid{grid-template-columns:minmax(0,1fr)}.mix-grid{grid-template-columns:minmax(0,1fr)}}
+.schip{padding:0 8px 0 7px;gap:5px}
+.mtop .schips{gap:5px}
+
+/* taste check, round 2 */
+.mnote{rotate:0deg}
+.n-tape{rotate:0deg}
+.fchap button:focus-visible{outline:0;box-shadow:inset 0 0 0 3px var(--cobalt),5px 5px 0 var(--ink)}
+.skip{left:8px;transform:translateY(-200%);transition:transform .2s}
+.skip:focus{transform:none}
+.loop{background:#1f3ae0}
+.pull em{color:#c93512}
+.seg__opt span{color:var(--ink-2)}

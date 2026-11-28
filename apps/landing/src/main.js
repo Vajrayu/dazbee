@@ -1,71 +1,51 @@
-// the app's own faces (apps/web/lib/fonts.ts): Bricolage Grotesque for headings, Geist for text, Geist Mono for numbers
-import '@fontsource-variable/bricolage-grotesque'
-import '@fontsource-variable/geist'
-import '@fontsource-variable/geist-mono'
-import './styles/tokens.css'
-import './styles/base.css'
-import './styles/components.css'
-import './styles/sections.css'
-import './styles/try.css'
+import './base.css';
+import './try.css';
+import './bold.css';
+import './v62.css';
+import './v63.css';
+import { $, $$, clamp, still, burst } from './util.js';
+import { hero } from './hero.js';
+import { film } from './film.js';
+import { studio, CONCEPTS } from './studio.js';
+import { tryOut } from './try.js';
+import { alive } from './alive.js';
 
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { SplitText } from 'gsap/SplitText'
-import { initValley } from './scenes/valley.js'
-import { city } from './scenes/city.js'
-import { tryOut } from './scenes/try.js'
-import { howScene } from './scenes/how.js'
-import { initNav } from './ui/nav.js'
-import { initForm } from './ui/form.js'
+hero();
+film($('[data-film]'));
+studio($('[data-mix]'));
+tryOut($('[data-try]'));
+alive({ concepts: CONCEPTS });
 
-gsap.registerPlugin(ScrollTrigger, SplitText)
-gsap.defaults({ ease: 'power3.out' })
-
-initNav()
-initForm(document.querySelector('[data-form]'))
-
-// the nav is clear over the hero's sky and turns to paper glass once the page moves
-const nav = document.querySelector('[data-nav]')
-const onScroll = () => nav?.classList.toggle('is-top', window.scrollY < 24)
-window.addEventListener('scroll', onScroll, { passive: true })
-onScroll()
-
-const $ = (s) => document.querySelector(s)
-
-// the scenes build their parts once, so the motion setting is read once, as the page loads
-const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-document.documentElement.classList.toggle('is-reduced', still)
-
-// the scenes, in page order; each one takes care of itself, and under reduced motion shows its end state
-city($('[data-city]'), { still }) // made before how: pinned sections must be made top to bottom
-howScene($('[data-how]'), { still })
-ScrollTrigger.sort()
-tryOut($('[data-try]'), { still })
-
-if (!still) {
-  // the hero arrives once: the headline line by line, then the rest
-  const h1 = $('[data-split]')
-  document.fonts.ready.then(() => {
-    const split = SplitText.create(h1, { type: 'lines', mask: 'lines', linesClass: 'line' })
-    const tl = gsap.timeline()
-    tl.from(split.lines, { yPercent: 105, duration: 0.9, stagger: 0.09, ease: 'expo.out' })
-      .from('[data-rise]', { y: 14, autoAlpha: 0, duration: 0.6, stagger: 0.07 }, '-=.6')
-      .from('.valley', { scale: 1.05, duration: 1.8, ease: 'expo.out' }, 0)
-    tl.eventCallback('onComplete', () => {
-      split.revert()
-    })
-  })
-
-  initValley($('[data-valley]'))
-
-  // sections rise a touch as they arrive, so one runs into the next instead of cutting
-  gsap.utils.toArray('[data-arrive]').forEach((el) => {
-    gsap.from(el, {
-      y: 40,
-      autoAlpha: 0,
-      duration: 1,
-      ease: 'expo.out',
-      scrollTrigger: { trigger: el, start: 'top 86%', once: true },
-    })
-  })
+/* ---------- how it works: pick a step to see it (no timer) ---------- */
+const acc = $('[data-acc]');
+const items = $$('li', acc);
+const frameEl = $('[data-panels]');
+const panels = $$('.pn', frameEl);
+function show(i) {
+  items.forEach((li, j) => { li.classList.toggle('on', j === i); $('button', li).setAttribute('aria-expanded', String(j === i)); });
+  panels.forEach((pn, j) => pn.classList.toggle('on', j === i));
+  frameEl.dataset.step = i;
 }
+items.forEach((li, i) => $('button', li).addEventListener('click', () => show(i)));
+show(0);
+
+/* ---------- founding pricing form (not sent anywhere yet) ---------- */
+const form = $('[data-form]'), note = $('[data-form-note]');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  let ok = true;
+  ['name', 'agency', 'email'].forEach((n) => {
+    const el = form.elements[n];
+    const bad = !el.value.trim() || (n === 'email' && !/^\S+@\S+\.\S+$/.test(el.value));
+    el.setAttribute('aria-invalid', String(bad)); if (bad) ok = false;
+  });
+  if (!ok) {
+    note.className = 'form-note'; note.textContent = 'Add your name, agency and a work email.';
+    form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
+    return;
+  }
+  note.className = 'form-note ok';
+  note.textContent = `Thanks. We’ll write to ${form.elements.email.value.trim()} within two working days.`;
+  const b = form.querySelector('button[type=submit]').getBoundingClientRect();
+  burst(b.left + b.width / 2, b.top + b.height / 2, 28);
+});

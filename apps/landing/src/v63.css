@@ -1,0 +1,45 @@
+/* Dazbee v6.3 (2026-11-29): wide screens get a sheet lying on the tree, the brand toast, and the fruit tags in the hero. */
+
+/* ---------- wide screens: past 1760px the page is a sheet of paper on the tree ---------- */
+@media (min-width:1760px){
+  .site{max-width:1680px;margin:0 auto 56px;border-radius:32px;overflow:clip;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 120px -30px rgba(0,0,0,.6)}
+  .hero.rest .stage{visibility:visible!important}
+  .nav.solid{background:rgba(247,245,241,.92)}
+}
+
+/* ---------- your brand everywhere ---------- */
+.brand-toast{position:fixed;left:50%;bottom:22px;z-index:90;translate:-50% 140%;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);padding:10px 10px 10px 20px;border-radius:999px;
+  background:var(--ink);color:#fff;font:500 15px/1.3 var(--sans);box-shadow:0 0 0 2px var(--ink),6px 6px 0 var(--sun);transition:translate .5s var(--spring2);pointer-events:none}
+.brand-toast.in{translate:-50% 0;pointer-events:auto}
+.brand-toast b{color:var(--sun)}
+.brand-toast button{all:unset;cursor:pointer;flex:none;padding:10px 16px;border-radius:999px;background:#fff;color:var(--ink);font-weight:600;font-size:14px;transition:transform .2s var(--ease)}
+.brand-toast button:hover{transform:translateY(-1px)}.brand-toast button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+@media (max-width:600px){.brand-toast{border-radius:18px;flex-wrap:wrap;padding:12px 14px;font-size:14px}}
+@media (min-width:1760px){.hero.rest .stage{transform:none}}
+
+/* ---------- the opening: buyer tags hang from the fruit, then fly into the laptop ---------- */
+.htags{position:absolute;inset:0;z-index:3;pointer-events:none}
+.htag{all:unset;position:absolute;left:0;top:0;width:0;height:0;cursor:pointer;pointer-events:auto;will-change:transform,opacity}
+.htag.off{display:none}
+.htag-sw{position:absolute;left:0;top:0;translate:-50% 0;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:sway 3.6s ease-in-out var(--d,0s) infinite alternate}
+@keyframes sway{from{rotate:-5deg}to{rotate:5deg}}
+.htag-str{display:block;width:1.5px;height:var(--len,36px);background:rgba(255,255,255,.85);box-shadow:0 0 2px rgba(0,0,0,.35);transition:opacity .2s}
+/* the tags grow with the picture on big screens */
+.htag-card{position:relative;display:flex;align-items:center;gap:.52em;margin-top:-1px;padding:.67em .96em .6em .81em;border-radius:.52em;background:var(--c);color:var(--ink);white-space:nowrap;
+  font:800 clamp(13.5px,.9vw,19px)/1 var(--sans);letter-spacing:-.02em;box-shadow:0 0 0 2px var(--ink),3px 4px 0 var(--ink);transition:transform .25s var(--spring),box-shadow .25s}
+.htag-card::before{content:"";position:absolute;left:50%;top:-.37em;width:.67em;height:.67em;margin-left:-.33em;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--ink)}
+.htag-card>i{width:.6em;height:.6em;border-radius:50%;background:var(--ink)}
+.htag:hover .htag-sw{animation-play-state:paused}
+.htag:hover .htag-card{transform:translateY(-2px) scale(1.05);box-shadow:0 0 0 2px var(--ink),4px 6px 0 var(--ink)}
+.htag:active .htag-card{transform:translateY(1px);box-shadow:0 0 0 2px var(--ink),1px 1px 0 var(--ink)}
+.htag:focus-visible .htag-card{outline:3px solid #fff;outline-offset:3px}
+.htag.flying .htag-sw{animation-play-state:paused}
+.htag.flying .htag-str{opacity:0}
+.htags.enter .htag-sw>*{animation:tagin .7s var(--spring) calc(.35s + var(--i,0) * .08s) both}
+@keyframes tagin{from{opacity:0;transform:translateY(-14px) scale(.6)}}
+@media (prefers-reduced-motion:reduce){.htag-sw{animation:none}}
+@media (max-width:700px){.htags{display:none}}
+
+/* the laptop's concept card lights up in the tag's colour when its tag lands */
+.app .cc .ad{transition:box-shadow .35s var(--spring)}
+.app .cc.hit .ad{box-shadow:0 0 0 7px var(--hc,#ffc21a)}
