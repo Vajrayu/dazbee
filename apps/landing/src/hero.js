@@ -57,19 +57,25 @@ export function hero() {
   // laptop, each one landing on the concept written for that buyer. Click one to go straight to its ad.
   // One entry per hanging spot in the scene: [concept, card in the laptop]. Left branches feed the left of the
   // grid and right branches the right, so no two paths cross. The last one lands on the card still drafting.
-  const TAGS = [[1, 1], [2, 2], [5, 3], [0, 0], [8, 4], [6, 5]];
+  // Glass pills float in the air around the tree: [concept, card in the laptop, x, y as a share of the window].
+  // Left pills feed the left of the grid, right pills the right; the extra buyers go to the card still drafting.
+  const TAGS = [
+    [0, 0, 0.09, 0.2], [6, 5, 0.86, 0.17], [1, 1, 0.17, 0.35], [3, 5, 0.94, 0.29], [5, 3, 0.07, 0.49], [2, 2, 0.91, 0.42],
+    [8, 4, 0.21, 0.6], [4, 5, 0.8, 0.55], [13, 5, 0.1, 0.72], [9, 5, 0.9, 0.68], [7, 5, 0.29, 0.81], [15, 5, 0.72, 0.8],
+  ];
   const cards = $$('.cc', app);
   let tags = [];
-  if (tagsEl && SCENE.tags) {
-    tagsEl.innerHTML = SCENE.tags.map(([, , len], i) => {
-      const c = CONCEPTS[TAGS[i][0]];
-      return `<button type="button" class="htag" data-k="${TAGS[i][0]}" style="--c:${c.tone};--len:${len}px;--d:${-i * 0.7}s;--i:${i}" aria-label="See the ad for ${esc(c.who.toLowerCase())}"><i class="htag-sw"><i class="htag-str"></i><span class="htag-card"><i></i>${esc(c.who)}</span></i></button>`;
+  if (tagsEl) {
+    tagsEl.innerHTML = TAGS.map(([k], i) => {
+      const c = CONCEPTS[k];
+      return `<button type="button" class="htag" data-k="${k}" style="--d:${(-i * 1.37) % 6}s;--i:${i}" aria-label="See the ad for ${esc(c.who.toLowerCase())}"><i class="htag-sw"><span class="htag-card">${esc(c.who)}</span></i></button>`;
     }).join('');
     tags = $$('.htag', tagsEl).map((el, i) => {
-      const card = cards[TAGS[i][1]], c = CONCEPTS[TAGS[i][0]];
-      if (card) card.style.setProperty('--hc', c.tone);
+      const [k, n, fx, fy] = TAGS[i];
+      const card = cards[n], c = CONCEPTS[k];
+      if (card && !card.style.getPropertyValue('--hc')) card.style.setProperty('--hc', c.tone);
       const cap = card && card.classList.contains('drafting') ? $('figcaption', card) : null;
-      return { el, at: SCENE.tags[i], card, n: TAGS[i][1], cap, capText: cap && cap.textContent, capHit: `Drafting for ${c.who.toLowerCase()}\u2026` };
+      return { el, fx, fy, i, card, n, cap, capText: cap && cap.textContent, capHit: `Drafting for ${c.who.toLowerCase()}\u2026` };
     });
     if (!still) tagsEl.classList.add('enter');
   }
@@ -86,11 +92,10 @@ export function hero() {
     if (!tags.length) return;
     const { vw, vh } = geo;
     tags.forEach((t) => {
-      const [ax, ay] = t.at;
-      const x0 = tx + ax * s, y0 = ty + ay * s;
+      const x0 = t.fx * vw, y0 = t.fy * vh;
       if (p <= 0.001) {
         const sw = t.el.firstElementChild, w = sw.offsetWidth || 150, h = sw.offsetHeight || 60;
-        const box = { left: x0 - w / 2, right: x0 + w / 2, top: y0, bottom: y0 + h };
+        const box = { left: x0 - w / 2, right: x0 + w / 2, top: y0 - h / 2, bottom: y0 + h / 2 };
         t.off = vw < 700 || box.left < 8 || box.right > vw - 8 || box.bottom > vh - 60 || box.top < 70 || copyBoxes.some((c) => hit(box, c));
         t.el.classList.toggle('off', t.off);
       }
@@ -100,13 +105,11 @@ export function hero() {
       const top = [lerp(d[0][0], d[1][0], u), lerp(d[0][1], d[1][1], u)], bot = [lerp(d[3][0], d[2][0], u), lerp(d[3][1], d[2][1], u)];
       const x1 = lerp(top[0], bot[0], v), y1 = lerp(top[1], bot[1], v);
       // they leave one after another and land while the screen is big enough to see them arrive
-      const k = clamp((p - (0.05 + t.n * 0.035)) / 0.34), e = ease(k);
+      const k = clamp((p - (0.04 + t.i * 0.025)) / 0.32), e = ease(k);
       const shown = Math.hypot(d[1][0] - d[0][0], d[1][1] - d[0][1]) * (t.cw / SW);
       const sc = lerp(1, clamp(shown / t.tw, 0.15, 1), e);
-      if (t.card && t.card.classList.contains('hit') !== k >= 1) {
-        t.card.classList.toggle('hit', k >= 1);
-        if (t.cap) t.cap.textContent = k >= 1 ? t.capHit : t.capText;
-      }
+      if (t.card && k >= 1 && !t.landed) { t.landed = true; t.card.classList.add('hit'); if (t.cap) t.cap.textContent = t.capHit; }
+      if (t.card && k < 1 && t.landed) { t.landed = false; if (!tags.some((o) => o.card === t.card && o.landed)) t.card.classList.remove('hit'); if (t.cap) t.cap.textContent = t.capText; }
       t.el.style.transform = `translate3d(${lerp(x0, x1, e)}px,${lerp(y0, y1, e)}px,0) scale(${sc})`;
       t.el.style.opacity = String(1 - clamp((k - 0.72) / 0.28));
       t.el.classList.toggle('flying', k > 0);
