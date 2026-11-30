@@ -165,6 +165,8 @@ $$('[data-drift]').forEach((track) => {
     return out
   }
   const layout = () => {
+    /* how far the stream has run, as a share of one loop, so a new layout carries on from there */
+    const phase = L ? all0[0].s / loop : 0
     const h = hero.getBoundingClientRect()
     const W = h.width
     phone = W < 720
@@ -267,7 +269,7 @@ $$('[data-drift]').forEach((track) => {
         })
       })
     cards.forEach((it, i) => {
-      it.s = i * g2
+      it.s = (i * g2 + phase * loop) % loop
     })
   }
   const at = (s) => {
