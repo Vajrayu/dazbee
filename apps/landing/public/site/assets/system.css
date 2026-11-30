@@ -1568,7 +1568,7 @@ html:not([data-tone='dark']) :is(.frame--cta, .frame--lit, .footer--statement) {
 }
 .nav__logo svg,
 .nav__logo img {
-  height: 24px;
+  height: 32px;
   width: auto;
 }
 /* the brand's mark beside its name, in the accent (the client's logo replaces both). Dealt shapes:

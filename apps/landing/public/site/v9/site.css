@@ -1395,11 +1395,10 @@ main > section.pz {
   font: 400 22px/1 var(--font-display);
   letter-spacing: -0.02em;
 }
-.cm__t thead .us .mark {
-  width: 18px;
-  height: 18px;
-  background: var(--p-ink);
-  vertical-align: -2px;
+.cm__t thead .us .us__logo {
+  width: 22px;
+  height: 22px;
+  vertical-align: -5px;
   margin-right: 8px;
 }
 .cm__t tbody tr:last-child .us {
