@@ -3698,55 +3698,165 @@ img.is-loaded {
   .hw__pic {
     height: 168px;
   }
-  /* the dial becomes a plain list on phones: tap a row to change the picture above it */
+  /* everything around the ad, phones: picture on top, a sideways dial under it. Swipe it; the item in the middle sits
+     level and in ink, the rest drop and lean away along the curve, and the picture follows */
+  .dl {
+    gap: 0;
+  }
   .dl__dial {
     height: auto;
-    margin-top: 16px;
-    -webkit-mask-image: none;
-    mask-image: none;
+    margin-top: 14px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
   }
   .dl__ticks {
     display: none;
   }
   .dl__list {
-    position: static;
+    position: relative;
+    left: auto;
+    top: auto;
     width: auto;
     height: auto;
-    display: grid;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 6px 50% 30px;
+    overscroll-behavior-x: contain;
+  }
+  .dl__list::-webkit-scrollbar {
+    display: none;
   }
   .dl__it {
-    position: static;
-    white-space: normal;
+    position: relative;
+    flex: none;
+    scroll-snap-align: center;
+    white-space: nowrap;
     transform: none !important;
     opacity: 1 !important;
     visibility: visible !important;
-    border-top: 1px solid var(--line);
-    padding: 14px 0;
-  }
-  .dl__it:last-child {
-    border-bottom: 1px solid var(--line);
   }
   .dl__it button {
-    font-size: 20px;
+    font-size: 17px;
+    gap: 8px;
+    color: var(--muted);
+    transform-origin: 50% 0;
+    will-change: transform, opacity;
+  }
+  .dl__it.is-on button {
     color: var(--ink);
-    width: 100%;
-    text-align: left;
   }
   .dl__ic,
   .dl__it .dl__ic {
     translate: none;
+    width: 30px;
+    height: 34px;
+  }
+  .dl__ic svg {
+    width: 15px;
+    height: 15px;
   }
   .dl__d {
-    position: static;
-    display: block;
-    width: auto;
-    margin: 6px 0 0 48px;
-    font-size: 14px;
-    opacity: 1 !important;
+    display: none;
   }
-  /* why: the preview box was mostly empty space */
+  /* the tick rule the items ride on; it slides as you swipe, with a fixed mark in the middle */
+  .dl__rule {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    height: 14px;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--p-ink) 22%, transparent) 0 1px,
+      transparent 1px 9px
+    );
+    background-position-x: var(--rx, 0px);
+  }
+  .dl__mark {
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 2px;
+    height: 22px;
+    margin-left: -1px;
+    border-radius: 2px;
+    background: var(--p-ink);
+    pointer-events: none;
+  }
+  .dl__now {
+    min-height: 3em;
+    margin: 12px 0 0;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  /* why, phones: the picture stays on top and the reasons swipe underneath it, so a title and its picture are always on screen together */
+  .wy .sh {
+    margin-bottom: 20px;
+  }
+  .wy__in {
+    gap: 14px;
+  }
   .wy__pic {
-    height: 300px;
+    order: -1;
+    height: 250px;
+  }
+  .wy__list {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    margin: 0 calc(50% - 50vw);
+    padding: 0 calc(50vw - 50%) 2px;
+    scroll-padding-inline: 24px;
+  }
+  .wy__list::-webkit-scrollbar {
+    display: none;
+  }
+  .wy__list li,
+  .wy__list li:last-child {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 16px 18px;
+  }
+  .wy__list li.is-on {
+    border-color: color-mix(in srgb, var(--p-ink) 30%, transparent);
+  }
+  .wy__list h3 {
+    font-size: 20px;
+  }
+  .wy__list p {
+    font-size: 14px;
+  }
+  .wy__bar {
+    left: 16px;
+    bottom: 0;
+    max-width: calc(100% - 32px);
+  }
+  /* less scrolling: tighter section spacing on phones */
+  main > section.section:not(.hero, .st) {
+    padding: 56px 0 !important;
+  }
+  main > section.st {
+    padding: 80px 0 !important;
+  }
+  main > section .sh {
+    margin-bottom: 28px;
+  }
+  .who__in {
+    gap: 32px;
+  }
+  .who__pic {
+    aspect-ratio: 16 / 10;
   }
   /* compare: keep the row names pinned and let the other columns peek in, so it reads as scrollable */
   .cm__scroll {

@@ -643,6 +643,179 @@ $$('[data-drift]').forEach((track) => {
   )
 })()
 
+/* phones (Dec 1): the dial turns sideways under its picture, and the why reasons swipe under theirs */
+;(() => {
+  if (!matchMedia('(max-width: 639px)').matches) return
+  /* --- sideways dial --- */
+  const root = $('[data-dial]')
+  if (root) {
+    const list = $('.dl__list', root),
+      dial = $('.dl__dial', root),
+      items = $$('.dl__it', root)
+    const rule = document.createElement('i')
+    rule.className = 'dl__rule'
+    rule.setAttribute('aria-hidden', 'true')
+    const mark = document.createElement('i')
+    mark.className = 'dl__mark'
+    mark.setAttribute('aria-hidden', 'true')
+    dial.append(rule, mark)
+    const now = document.createElement('p')
+    now.className = 'dl__now'
+    now.setAttribute('aria-live', 'polite')
+    dial.after(now)
+    let touching = false,
+      settle = 0,
+      auto = false
+    const centreOf = (it) => it.offsetLeft + it.offsetWidth / 2
+    const bend = () => {
+      const mid = list.scrollLeft + list.clientWidth / 2,
+        W = list.clientWidth / 2
+      items.forEach((it) => {
+        const d = (centreOf(it) - mid) / W,
+          a = Math.min(1, Math.abs(d))
+        const b = $('button', it)
+        b.style.transform = `translateY(${(a * a * 16).toFixed(1)}px) rotate(${(d * 12).toFixed(2)}deg) scale(${(1 - a * 0.14).toFixed(3)})`
+        b.style.opacity = (1 - a * 0.55).toFixed(3)
+      })
+      rule.style.setProperty('--rx', `${(-list.scrollLeft * 0.6).toFixed(1)}px`)
+    }
+    const nearest = () => {
+      const mid = list.scrollLeft + list.clientWidth / 2
+      let k = 0,
+        best = 1e9
+      items.forEach((it, i) => {
+        const d = Math.abs(centreOf(it) - mid)
+        if (d < best) {
+          best = d
+          k = i
+        }
+      })
+      return k
+    }
+    const tell = () => {
+      const on = items.find((it) => it.classList.contains('is-on'))
+      if (on) now.textContent = $('.dl__d', on).textContent
+    }
+    const goTo = (it, smooth) => {
+      list.scrollTo({ left: centreOf(it) - list.clientWidth / 2, behavior: smooth && !still ? 'smooth' : 'auto' })
+    }
+    list.addEventListener(
+      'scroll',
+      () => {
+        bend()
+        clearTimeout(settle)
+        settle = setTimeout(() => {
+          if (auto) {
+            auto = false
+            return
+          }
+          const it = items[nearest()]
+          if (!it.classList.contains('is-on')) $('button', it).click()
+        }, 120)
+      },
+      { passive: true },
+    )
+    list.addEventListener(
+      'touchstart',
+      () => {
+        touching = true
+      },
+      { passive: true },
+    )
+    list.addEventListener(
+      'touchend',
+      () => {
+        touching = false
+      },
+      { passive: true },
+    )
+    /* the dial still moves on by itself; follow it, unless a finger is on it */
+    new MutationObserver(() => {
+      tell()
+      const on = items.find((it) => it.classList.contains('is-on'))
+      if (on && !touching && items[nearest()] !== on) {
+        auto = true
+        goTo(on, true)
+      }
+    }).observe(list, { subtree: true, attributes: true, attributeFilter: ['class'] })
+    items.forEach((it) =>
+      $('button', it).addEventListener('click', () => {
+        if (items[nearest()] !== it) {
+          auto = true
+          goTo(it, true)
+        }
+      }),
+    )
+    const init = () => {
+      const on = items.find((it) => it.classList.contains('is-on')) || items[0]
+      goTo(on, false)
+      bend()
+      tell()
+    }
+    init()
+    addEventListener('load', init)
+    addEventListener('resize', bend)
+  }
+  /* --- why: swipe the reasons --- */
+  const wl = $('[data-wy-cycle]')
+  if (wl) {
+    const rows = $$('li', wl)
+    let auto = false,
+      settle = 0,
+      touching = false
+    const left = (r) => r.offsetLeft - rows[0].offsetLeft
+    const near = () => {
+      const x = wl.scrollLeft
+      let k = 0,
+        best = 1e9
+      rows.forEach((r, i) => {
+        const d = Math.abs(left(r) - x)
+        if (d < best) {
+          best = d
+          k = i
+        }
+      })
+      return k
+    }
+    wl.addEventListener(
+      'scroll',
+      () => {
+        clearTimeout(settle)
+        settle = setTimeout(() => {
+          if (auto) {
+            auto = false
+            return
+          }
+          const r = rows[near()]
+          if (!r.classList.contains('is-on')) r.click()
+        }, 120)
+      },
+      { passive: true },
+    )
+    wl.addEventListener(
+      'touchstart',
+      () => {
+        touching = true
+      },
+      { passive: true },
+    )
+    wl.addEventListener(
+      'touchend',
+      () => {
+        touching = false
+      },
+      { passive: true },
+    )
+    new MutationObserver(() => {
+      const on = rows.find((r) => r.classList.contains('is-on'))
+      if (on && !touching && rows[near()] !== on) {
+        auto = true
+        wl.scrollTo({ left: left(on), behavior: still ? 'auto' : 'smooth' })
+      }
+    }).observe(wl, { subtree: true, attributes: true, attributeFilter: ['class'] })
+  }
+})()
+
 /* v9.3 wheel: cards turn slowly around the panel's corner; the one at the top-left of the turn is "on" */
 ;(() => {
   const root = $('[data-wheel]')
