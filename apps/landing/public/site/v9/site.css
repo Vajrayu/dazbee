@@ -3333,29 +3333,6 @@ main > section.hero.hu.is-arch {
   .bn__c::before {
     border-radius: 8px;
   }
-  /* glass: a thin bright rim and a sheen that slides across each ad as the drum turns it toward or away from the light */
-  .bn__c::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    border-radius: 10px;
-    pointer-events: none;
-    box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, 0.28),
-      inset 0 1px 0 rgba(255, 255, 255, 0.5);
-    background: linear-gradient(
-      105deg,
-      rgba(255, 255, 255, 0) calc(30% + var(--th, 0) * 40%),
-      rgba(255, 255, 255, 0.22) calc(42% + var(--th, 0) * 40%),
-      rgba(255, 255, 255, 0) calc(56% + var(--th, 0) * 40%)
-    );
-    mix-blend-mode: screen;
-  }
-  /* the far side of the drum dims a little, as it turns away from the light */
-  .bn__col {
-    filter: brightness(calc(1 - (var(--th, 0) * var(--th, 0)) * 0.22));
-  }
   .bn__any {
     font-size: 20px;
   }
@@ -3687,5 +3664,132 @@ img.is-loaded {
 @media (max-width: 1023px) {
   .wy__pic {
     height: 440px;
+  }
+}
+
+/* ---------- phone pass (Dec 1) */
+@media (max-width: 639px) {
+  /* how it works: one swipeable row of steps instead of eight stacked panels; the next card peeks in */
+  .hw__steps {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-top: 0;
+    margin: 8px calc(50% - 50vw) 0;
+    padding: 0 calc(50vw - 50%) 4px;
+    scroll-padding-inline: 24px;
+  }
+  .hw__steps::-webkit-scrollbar {
+    display: none;
+  }
+  .hw__steps > li,
+  .hw__steps > li:nth-child(n) {
+    flex: 0 0 82%;
+    padding: 0;
+    border: 0;
+    scroll-snap-align: start;
+  }
+  .hw__steps h3 {
+    margin-top: 14px;
+    font-size: 20px;
+  }
+  .hw__pic {
+    height: 168px;
+  }
+  /* the dial becomes a plain list on phones: tap a row to change the picture above it */
+  .dl__dial {
+    height: auto;
+    margin-top: 16px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .dl__ticks {
+    display: none;
+  }
+  .dl__list {
+    position: static;
+    width: auto;
+    height: auto;
+    display: grid;
+  }
+  .dl__it {
+    position: static;
+    white-space: normal;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    border-top: 1px solid var(--line);
+    padding: 14px 0;
+  }
+  .dl__it:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .dl__it button {
+    font-size: 20px;
+    color: var(--ink);
+    width: 100%;
+    text-align: left;
+  }
+  .dl__ic,
+  .dl__it .dl__ic {
+    translate: none;
+  }
+  .dl__d {
+    position: static;
+    display: block;
+    width: auto;
+    margin: 6px 0 0 48px;
+    font-size: 14px;
+    opacity: 1 !important;
+  }
+  /* why: the preview box was mostly empty space */
+  .wy__pic {
+    height: 300px;
+  }
+  /* compare: keep the row names pinned and let the other columns peek in, so it reads as scrollable */
+  .cm__scroll {
+    margin: 0 calc(50% - 50vw);
+    padding: 0 calc(50vw - 50%);
+    scroll-padding-inline: 24px;
+    scrollbar-width: none;
+  }
+  .cm__t {
+    min-width: 0;
+    width: max-content;
+    font-size: 14px;
+  }
+  .cm__t col.c-row {
+    width: 132px;
+  }
+  .cm__t col.c-us {
+    width: 108px;
+  }
+  .cm__t col {
+    width: 132px;
+  }
+  .cm__t th,
+  .cm__t td {
+    padding: 14px 12px;
+  }
+  .cm__t tbody th,
+  .cm__t thead td {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--bg, #15121a);
+    padding-left: 0;
+  }
+  .cm__t thead .us {
+    font-size: 18px;
+  }
+  /* footer links were 22px tall, too small to tap */
+  .ft__cols li + li {
+    margin-top: 0;
+  }
+  .ft__cols a {
+    display: inline-block;
+    padding: 9px 0;
   }
 }
