@@ -546,7 +546,36 @@ $$('[data-drift]').forEach((track) => {
   }
   requestAnimationFrame(tick)
 })()
-/* v9.5 sizes: the bento of every size is plain markup and CSS; nothing to run here. */
+/* v9.5 sizes: the still wall is wrapped round a drum. Each column keeps its place along the curve (arc length = its
+   flat distance from the centre), turns to face out from the drum and sinks back as it goes round, so the screen edges
+   read as the wall curving away. A glass sheen on each ad follows its angle. Nothing moves on its own. */
+;(() => {
+  const bn = $('.bn')
+  if (!bn) return
+  const track = $('.bn__track', bn),
+    cols = $$('.bn__col', bn)
+  const layout = () => {
+    const W = bn.clientWidth,
+      R = W < 640 ? 520 : Math.max(900, W * 0.8)
+    bn.style.setProperty('--persp', `${Math.round(R * 1.7)}px`)
+    cols.forEach((c) => (c.style.transform = ''))
+    const tr = track.getBoundingClientRect(),
+      mid = bn.getBoundingClientRect().left + W / 2
+    cols.forEach((c) => {
+      const r = c.getBoundingClientRect(),
+        s = r.left + r.width / 2 - mid
+      const th = Math.max(-1.45, Math.min(1.45, s / R))
+      const x = R * Math.sin(th) - s,
+        z = R * (Math.cos(th) - 1)
+      c.style.transform = `translate3d(${x.toFixed(1)}px, 0, ${z.toFixed(1)}px) rotateY(${(th * 57.2958).toFixed(2)}deg)`
+      c.style.setProperty('--th', th.toFixed(3))
+    })
+    void tr
+  }
+  layout()
+  addEventListener('resize', layout)
+  if (document.fonts) document.fonts.ready.then(layout)
+})()
 
 /* v9.5 small touches: pointer depth on the concept photos, a light on the dark steps, ticks that draw in, soft image
    arrival and the form saying hello when you jump to it. All of it is optional: without JS nothing is hidden. */
